@@ -221,7 +221,10 @@ async function ceremonyAdvance(){
  if(ceremonyState==="suspense"){
   const item=ceremonyItems[ceremonyIndex];
   if(!item.special){
-   try{await rpc("admin_reveal_category",{p_token:adminToken,p_category_id:item.category_id});adminData=await rpc("admin_dashboard",{p_token:adminToken});buildCeremonyItems()}catch(e){message("adminNotice","Не удалось раскрыть номинацию: "+e.message,"error");return}
+   const alreadyRevealed=(adminData?.revealed||[]).includes(item.category_id);
+   if(!alreadyRevealed){
+    try{await rpc("admin_reveal_category",{p_token:adminToken,p_category_id:item.category_id});adminData=await rpc("admin_dashboard",{p_token:adminToken});buildCeremonyItems()}catch(e){message("adminNotice","Не удалось раскрыть номинацию: "+e.message,"error");return}
+   }
   }
   ceremonyState="winner";renderCeremony();return;
  }
