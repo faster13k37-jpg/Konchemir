@@ -192,17 +192,17 @@ function renderCeremony(){
  const main=$("ceremonyMain"),item=ceremonyItems[ceremonyIndex];main.innerHTML="";
  $("ceremonyProgress").textContent=ceremonyIndex<0?"ТОРЖЕСТВЕННОЕ ОТКРЫТИЕ":(ceremonyIndex+1)+" / "+ceremonyItems.length;
  if(ceremonyState==="intro"){
-  main.innerHTML='<div class="ceremony-kicker">ЕЖЕГОДНАЯ ЦЕРЕМОНИЯ ПРИЗНАНИЯ</div><div class="ceremony-title">ЗОЛОТАЯ<br>НАКЛАДНАЯ</div><div class="ceremony-description">Год был непростым. Но вы его доставили.</div><div class="ceremony-seal">✦</div><div class="ceremony-kicker">THE PEOPLE · THE STORIES · THE AWARDS</div><div class="ceremony-note">Ведущий управляет церемонией вручную. Объявляй номинации своим голосом.</div>';
+  main.innerHTML='<div class="ceremony-kicker">ЕЖЕГОДНАЯ ЦЕРЕМОНИЯ ПРИЗНАНИЯ</div><div class="ceremony-title">ЗОЛОТАЯ<br>НАКЛАДНАЯ</div><div class="ceremony-description">Год был непростым. Но вы его доставили.</div><div class="ceremony-seal">✦</div><div class="ceremony-kicker">THE PEOPLE · THE STORIES · THE AWARDS</div>';
   $("ceremonyPrimary").textContent="Перейти к первой номинации";$("ceremonyBack").disabled=true;return;
  }
  $("ceremonyBack").disabled=ceremonyIndex<0;
  if(!item){ceremonyState="finished";main.innerHTML='<div class="ceremony-kicker">СПАСИБО, КОМАНДА</div><div class="ceremony-title">ЭТО БЫЛ<br>ВАШ ГОД</div><div class="ceremony-seal">✦</div><div class="ceremony-description">Каждый из вас — часть этой истории. До новых встреч на «Золотой накладной»!</div>';$("ceremonyPrimary").textContent="Показать финал";return}
  if(ceremonyState==="nomination"){
-  main.innerHTML='<div class="ceremony-kicker">СЛЕДУЮЩАЯ НАГРАДА · '+String(ceremonyIndex+1).padStart(2,"0")+'</div><div class="ceremony-seal">✦</div><div class="ceremony-title">'+item.category+'</div><div class="ceremony-description">'+item.description+'</div><div class="ceremony-note">Ведущий: объяви номинацию и зачитай описание. Когда все готовы — нажми кнопку.</div>';
+  main.innerHTML='<div class="ceremony-kicker">СЛЕДУЮЩАЯ НАГРАДА · '+String(ceremonyIndex+1).padStart(2,"0")+'</div><div class="ceremony-seal">✦</div><div class="ceremony-title">'+item.category+'</div><div class="ceremony-description">'+item.description+'</div>';
   $("ceremonyPrimary").textContent="Создать интригу";return;
  }
  if(ceremonyState==="suspense"){
-  main.innerHTML='<div class="ceremony-kicker">И СЕГОДНЯ ЭТА НАГРАДА ДОСТАНЕТСЯ...</div><div class="ceremony-seal">✦</div><div class="ceremony-title">И ПОБЕДИТЕЛЬ<br>СТАНОВИТСЯ...</div><div class="ceremony-description">Пауза. Время узнать имя!</div>';
+  main.innerHTML='<div class="ceremony-kicker">И СЕГОДНЯ ЭТА НАГРАДА ДОСТАНЕТСЯ...</div><div class="ceremony-seal">✦</div><div class="ceremony-title">И ПОБЕДИТЕЛЬ<br>СТАНОВИТСЯ...</div><div class="ceremony-description">Момент, которого все ждали.</div>';
   $("ceremonyPrimary").textContent=item.special?"Открыть почётную награду":"Раскрыть победителя";return;
  }
  if(ceremonyState==="winner"){
