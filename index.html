@@ -34,6 +34,27 @@ header{padding-top:26px;padding-bottom:26px}
 .section h2{letter-spacing:.01em}
 .award{background:linear-gradient(135deg,#173c28,#0a1d12);border-color:#80683c}
 @media(max-width:600px){.hero{min-height:360px}.person{min-height:68px}.person img{width:48px;height:52px}}
+/* LIVE CEREMONY MODE */
+.ceremony-launch{margin-top:16px}
+#ceremonyScreen{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:radial-gradient(ellipse at 50% 12%,#28583a 0,#102d1d 42%,#050d08 100%);color:var(--cream)}
+#ceremonyScreen.active{display:flex;flex-direction:column}
+.ceremony-top{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid #d9b45f55;letter-spacing:.18em;font-size:11px;color:var(--gold)}
+.ceremony-main{width:min(1100px,94vw);margin:auto;text-align:center;padding:30px 0 110px}
+.ceremony-kicker{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:bold}
+.ceremony-title{font:clamp(38px,7vw,86px)/1.02 Georgia,serif;color:#fff2cf;text-shadow:0 0 36px #e7c36d44;margin:20px auto}
+.ceremony-description{font:italic clamp(18px,2.4vw,27px)/1.5 Georgia,serif;color:#e5d7b5;max-width:850px;margin:20px auto}
+.ceremony-seal{width:clamp(150px,22vw,245px);height:clamp(150px,22vw,245px);margin:28px auto;border:1px solid #e7c36d;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#b48b3a55,#102719 67%);box-shadow:0 0 0 9px #d9b45f12,0 0 70px #d9b45f22;color:var(--gold);font:clamp(58px,9vw,100px) Georgia;animation:sealFloat 4s ease-in-out infinite}
+.ceremony-portraits{display:flex;justify-content:center;align-items:flex-start;gap:24px;flex-wrap:wrap;margin:28px auto}
+.ceremony-person{width:min(270px,42vw);animation:portraitRise .8s ease both}
+.ceremony-person img{width:100%;height:clamp(220px,38vh,390px);object-fit:cover;object-position:center 25%;border:2px solid #e7c36d;border-radius:16px;box-shadow:0 18px 55px #0009,0 0 35px #d9b45f33}
+.ceremony-person strong{display:block;font:clamp(21px,3vw,34px) Georgia;margin-top:14px;color:#fff0c8}
+.ceremony-winner-label{font-size:12px;letter-spacing:.35em;color:var(--gold);font-weight:bold;margin:22px 0}
+.ceremony-controls{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;background:linear-gradient(0deg,#030906f5,#07160de8);border-top:1px solid #d9b45f66}
+.ceremony-controls .btn{min-width:145px}
+.ceremony-progress{color:#d8c99e;font-size:11px;letter-spacing:.1em;margin:0 10px}
+.ceremony-note{color:#b9c8bd;font-size:12px;margin-top:20px}
+@keyframes sealFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@media(max-width:600px){.ceremony-top{padding:14px;font-size:9px}.ceremony-controls{gap:6px}.ceremony-controls .btn{min-width:0;padding:10px}.ceremony-main{padding-bottom:150px}.ceremony-person{width:min(220px,78vw)}}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -41,8 +62,19 @@ header{padding-top:26px;padding-bottom:26px}
 <section class="section" id="loginSection"><div class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div><h2>Войти в премию</h2><div class="panel"><div class="row"><button class="btn" id="participantMode">Участник</button><button class="btn secondary" id="adminMode">Организатор</button></div><div id="participantLogin"><label class="muted" for="personName">Выберите своё имя и фамилию</label><select class="field" id="personName"><option value="">Выберите своё имя</option><option value="Серафима Калачева">Серафима Калачева</option><option value="Тарас Модин">Тарас Модин</option><option value="Юлия Кассина">Юлия Кассина</option><option value="Татьяна Ключкина">Татьяна Ключкина</option><option value="Ольга Осипова">Ольга Осипова</option><option value="Валерия Смирнова">Валерия Смирнова</option><option value="София Шевцова">София Шевцова</option><option value="Наталья Карева">Наталья Карева</option><option value="Людмила Диденко">Людмила Диденко</option><option value="Людмила Лизунова">Людмила Лизунова</option><option value="Анна Павленко">Анна Павленко</option><option value="Эльвина Галимуллина">Эльвина Галимуллина</option><option value="Юрий Кумашов">Юрий Кумашов</option><option value="Евгения Шестакова">Евгения Шестакова</option><option value="Екатерина Солдатова">Екатерина Солдатова</option><option value="Дмитрий Соснов">Дмитрий Соснов</option></select><button class="btn" id="loginBtn">Продолжить</button></div><div id="adminLogin" class="hidden"><label class="muted" for="adminPassword">Пароль организатора</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль администратора"><button class="btn" id="adminLoginBtn">Войти в закрытую панель</button></div><div class="notice" id="loginNotice" role="status"></div></div></section>
 <section class="section hidden" id="ballotSection"><div class="eyebrow">ВАШ ГОЛОС ИМЕЕТ ЗНАЧЕНИЕ</div><h2 id="welcome"></h2><p class="muted">Выбери по одному человеку в каждой из девяти номинаций. Можно голосовать за себя. После отправки изменить выбор нельзя.</p><div id="ballot"></div><div class="panel"><div class="row"><span class="pill" id="progress">0 из 9 выбрано</span><button class="btn" id="submitBtn" disabled>Отправить 9 голосов</button><button class="btn secondary" id="participantLogout">Выйти</button></div><div class="notice" id="ballotNotice"></div></div></section>
 <section class="section hidden" id="doneSection"><div class="panel"><div class="eyebrow">БЛАГОДАРИМ ЗА УЧАСТИЕ</div><h2>Ваш голос принят!</h2><p class="muted">Ваш бюллетень сохранён. Спасибо за участие!</p><button class="btn secondary" id="doneLogout">Выйти</button></div></section>
-<section class="section hidden" id="adminSection"><div class="eyebrow">PRIVATE · ORGANIZER ONLY</div><h2>Панель организатора</h2><div class="panel"><div class="stats"><div class="stat"><b id="votedCount">—</b><span>ПРОГОЛОСОВАЛИ</span></div><div class="stat"><b id="totalVotes">—</b><span>ГОЛОСОВ</span></div><div class="stat"><b id="leftCount">—</b><span>ОСТАЛОСЬ</span></div></div><div class="row" style="margin-top:20px"><button class="btn" id="refreshAdmin">Обновить данные</button><button class="btn secondary" id="adminLogout">Выйти</button></div><div class="notice" id="adminNotice"></div></div><div class="section"><h2>Участники</h2><div class="panel" id="voterList"></div></div><div class="section"><h2>Конверты победителей</h2><p class="muted">Результаты доступны только организатору. Нажимай «Раскрыть» во время церемонии.</p><div id="adminAwards"></div></div></section>
-</main><footer>CDEK · GOLDEN WAY TO RECOGNITION · 2026</footer>
+<section class="section hidden" id="adminSection"><div class="eyebrow">PRIVATE · ORGANIZER ONLY</div><h2>Панель организатора</h2><div class="panel"><div class="stats"><div class="stat"><b id="votedCount">—</b><span>ПРОГОЛОСОВАЛИ</span></div><div class="stat"><b id="totalVotes">—</b><span>ГОЛОСОВ</span></div><div class="stat"><b id="leftCount">—</b><span>ОСТАЛОСЬ</span></div></div><div class="row" style="margin-top:20px"><button class="btn" id="refreshAdmin">Обновить данные</button><button class="btn secondary" id="adminLogout">Выйти</button></div><div class="notice" id="adminNotice"></div></div><div class="section"><h2>Участники</h2><div class="panel" id="voterList"></div></div><div class="panel ceremony-launch"><div class="eyebrow">LIVE · AWARDS NIGHT</div><h2 style="margin:8px 0">Церемония награждения</h2><p class="muted">Полноэкранная сцена для демонстрации в Zoom. Ты сам объявляешь номинации и управляешь раскрытием победителей.</p><button class="btn" id="startCeremony">✦ Запустить церемонию</button></div><div class="section"><h2>Конверты победителей</h2><p class="muted">Результаты доступны только организатору. Нажимай «Раскрыть» во время церемонии.</p><div id="adminAwards"></div></div></section>
+</main>
+<div id="ceremonyScreen" aria-live="polite">
+ <div class="ceremony-top"><span>✦ ЗОЛОТАЯ НАКЛАДНАЯ</span><span>CDEK · 2026</span></div>
+ <div class="ceremony-main" id="ceremonyMain"></div>
+ <div class="ceremony-controls">
+  <span class="ceremony-progress" id="ceremonyProgress">ЦЕРЕМОНИЯ</span>
+  <button class="btn secondary" id="ceremonyBack">Назад</button>
+  <button class="btn" id="ceremonyPrimary">Начать церемонию</button>
+  <button class="btn secondary" id="ceremonyClose">Завершить показ</button>
+ </div>
+</div>
+<footer>CDEK · GOLDEN WAY TO RECOGNITION · 2026</footer>
 <script>
 const SUPABASE_URL="https://pdsbfjrrapjpwnkyjvwt.supabase.co";
 const SUPABASE_KEY="sb_publishable_Ixu_GBzX-YAskQnEJR83_g_POS51J3Y";
@@ -121,5 +153,91 @@ $("adminAwards").appendChild(box);
 }
 $("refreshAdmin").onclick=refreshAdmin;
 $("adminLogout").onclick=()=>{adminToken=null;adminData=null;show("loginSection");message("loginNotice","Вы вышли из панели организатора.")};
+
+// --- Full-screen ceremony controller (manual hosting in Zoom) ---
+const ceremonyDescriptions={
+"Экстрасенс трек-номеров":"Находит посылку по половине номера и одному слову из адреса.",
+"Кладоискатель":"Находит клиентов там, где все уже искали: в дедлайне конкурента, в комментариях на маркетплейсе и в переписке, которую клиент сам не помнит.",
+"Шерлок Договоров":"По одному слову «ага» в чате вычисляет, что клиент готов заключить договор, — и в этом же чате подписывает.",
+"Шаман принтера":"Единственный человек в офисе, при виде которого принтер начинает работать.",
+"Мастер упаковки":"За умение упаковать любую посылочку в красивый статус «красота» и отработать возражение клиента: «А точно доедет?»",
+"Легенда коллектива":"За вклад, без которого этот год был бы совсем другим.",
+"Тихая сила":"Не всегда в центре внимания, но без его работы многие процессы давно бы остановились.",
+"Генератор позитива":"Даже в самый загруженный день умудряется поднять настроение всему коллективу.",
+"Служба спасения 24/7":"Когда все уже мысленно написали «ну всё», этот человек приходит и каким-то образом всё решает."
+};
+let ceremonyItems=[], ceremonyIndex=-1, ceremonyState="intro";
+function buildCeremonyItems(){
+ const results=(adminData?.results||[]).map(r=>({...r,description:ceremonyDescriptions[r.category]||""}));
+ results.push({category:"Золотой тандем",category_id:null,description:"За мудрое руководство, поддержку команды и умение вести коллектив к результату. Два человека — одна сильная команда.",special:true,nominees:[{name:"Тарас Модин"},{name:"Серафима Калачева"}]});
+ ceremonyItems=results;
+}
+function ceremonyWinnerList(item){
+ if(item.special)return item.nominees;
+ const nominees=item.nominees||[];
+ if(!nominees.length)return [];
+ const max=nominees[0].votes;
+ return nominees.filter(n=>n.votes===max&&max>0);
+}
+function ceremonyPortraits(winners){
+ const wrap=document.createElement("div");wrap.className="ceremony-portraits";
+ winners.forEach((w,i)=>{
+  const person=document.createElement("div");person.className="ceremony-person";person.style.animationDelay=(i*140)+"ms";
+  const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[w.name]||"");img.alt=w.name;img.onerror=()=>{img.style.display="none"};
+  const name=document.createElement("strong");name.textContent=w.name;person.append(img,name);wrap.appendChild(person);
+ });
+ return wrap;
+}
+function renderCeremony(){
+ const main=$("ceremonyMain"),item=ceremonyItems[ceremonyIndex];main.innerHTML="";
+ $("ceremonyProgress").textContent=ceremonyIndex<0?"ТОРЖЕСТВЕННОЕ ОТКРЫТИЕ":(ceremonyIndex+1)+" / "+ceremonyItems.length;
+ if(ceremonyState==="intro"){
+  main.innerHTML='<div class="ceremony-kicker">ЕЖЕГОДНАЯ ЦЕРЕМОНИЯ ПРИЗНАНИЯ</div><div class="ceremony-title">ЗОЛОТАЯ<br>НАКЛАДНАЯ</div><div class="ceremony-description">Год был непростым. Но вы его доставили.</div><div class="ceremony-seal">✦</div><div class="ceremony-kicker">THE PEOPLE · THE STORIES · THE AWARDS</div><div class="ceremony-note">Ведущий управляет церемонией вручную. Объявляй номинации своим голосом.</div>';
+  $("ceremonyPrimary").textContent="Перейти к первой номинации";$("ceremonyBack").disabled=true;return;
+ }
+ $("ceremonyBack").disabled=ceremonyIndex<0;
+ if(!item){ceremonyState="finished";main.innerHTML='<div class="ceremony-kicker">СПАСИБО, КОМАНДА</div><div class="ceremony-title">ЭТО БЫЛ<br>ВАШ ГОД</div><div class="ceremony-seal">✦</div><div class="ceremony-description">Каждый из вас — часть этой истории. До новых встреч на «Золотой накладной»!</div>';$("ceremonyPrimary").textContent="Показать финал";return}
+ if(ceremonyState==="nomination"){
+  main.innerHTML='<div class="ceremony-kicker">СЛЕДУЮЩАЯ НАГРАДА · '+String(ceremonyIndex+1).padStart(2,"0")+'</div><div class="ceremony-seal">✦</div><div class="ceremony-title">'+item.category+'</div><div class="ceremony-description">'+item.description+'</div><div class="ceremony-note">Ведущий: объяви номинацию и зачитай описание. Когда все готовы — нажми кнопку.</div>';
+  $("ceremonyPrimary").textContent="Создать интригу";return;
+ }
+ if(ceremonyState==="suspense"){
+  main.innerHTML='<div class="ceremony-kicker">И СЕГОДНЯ ЭТА НАГРАДА ДОСТАНЕТСЯ...</div><div class="ceremony-seal">✦</div><div class="ceremony-title">И ПОБЕДИТЕЛЬ<br>СТАНОВИТСЯ...</div><div class="ceremony-description">Пауза. Время узнать имя!</div>';
+  $("ceremonyPrimary").textContent=item.special?"Открыть почётную награду":"Раскрыть победителя";return;
+ }
+ if(ceremonyState==="winner"){
+  const winners=ceremonyWinnerList(item);
+  main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-winner-label">'+(item.special?"ПОЧЁТНАЯ НАГРАДА":"ПОБЕДИТЕЛЬ"+(winners.length>1?"И":"")+" НОМИНАЦИИ")+'</div><div class="ceremony-title">'+item.category+'</div>';
+  if(winners.length){main.appendChild(ceremonyPortraits(winners));}
+  else main.innerHTML+='<div class="ceremony-description">В этой номинации пока нет голосов.</div>';
+  const ending=document.createElement("div");ending.className="ceremony-description";ending.textContent=item.special?"Тарас Модин и Серафима Калачева — золотой тандем нашей команды.":(winners.length>1?"Поздравляем наших победителей!":"Поздравляем победителя!");main.appendChild(ending);
+  $("ceremonyPrimary").textContent=ceremonyIndex===ceremonyItems.length-1?"Завершить церемонию":"Следующая номинация";return;
+ }
+}
+function openCeremony(){if(!adminToken||!adminData){message("adminNotice","Сначала войди как организатор и обнови данные.","error");return}buildCeremonyItems();ceremonyIndex=-1;ceremonyState="intro";$("ceremonyScreen").classList.add("active");renderCeremony()}
+async function ceremonyAdvance(){
+ if(ceremonyState==="intro"){ceremonyIndex=0;ceremonyState="nomination";renderCeremony();return}
+ if(ceremonyState==="nomination"){ceremonyState="suspense";renderCeremony();return}
+ if(ceremonyState==="suspense"){
+  const item=ceremonyItems[ceremonyIndex];
+  if(!item.special){
+   try{await rpc("admin_reveal_category",{p_token:adminToken,p_category_id:item.category_id});adminData=await rpc("admin_dashboard",{p_token:adminToken});buildCeremonyItems()}catch(e){message("adminNotice","Не удалось раскрыть номинацию: "+e.message,"error");return}
+  }
+  ceremonyState="winner";renderCeremony();return;
+ }
+ if(ceremonyState==="winner"){
+  if(ceremonyIndex>=ceremonyItems.length-1){ceremonyIndex=ceremonyItems.length;renderCeremony();return}
+  ceremonyIndex++;ceremonyState="nomination";renderCeremony();return;
+ }
+ if(ceremonyState==="finished"){closeCeremony();return}
+}
+function ceremonyBack(){if(ceremonyState==="winner"){ceremonyState="suspense"}else if(ceremonyState==="suspense"){ceremonyState="nomination"}else if(ceremonyState==="nomination"){if(ceremonyIndex===0){ceremonyIndex=-1;ceremonyState="intro"}else{ceremonyIndex--;ceremonyState="winner"}}renderCeremony()}
+function closeCeremony(){$("ceremonyScreen").classList.remove("active")}
+$("startCeremony").onclick=openCeremony;
+$("ceremonyPrimary").onclick=ceremonyAdvance;
+$("ceremonyBack").onclick=ceremonyBack;
+$("ceremonyClose").onclick=closeCeremony;
+document.addEventListener("keydown",e=>{if(!$("ceremonyScreen").classList.contains("active"))return;if(e.key==="Escape"){closeCeremony();return}if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();ceremonyAdvance()}if(e.key==="ArrowLeft"){e.preventDefault();ceremonyBack()}});
+
 loadCatalog();
 </script></body></html>
