@@ -251,9 +251,10 @@ function renderCeremony(){
  if(ceremonyState==="winner"){
   const winners=ceremonyWinnerList(item);
   main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-winner-stage"><div class="ceremony-winner-label">'+(item.special?"ПОЧЁТНАЯ НАГРАДА":"ПОБЕДИТЕЛЬ"+(winners.length>1?"И":"")+" НОМИНАЦИИ")+'</div><div class="ceremony-winner-title">'+item.category+'</div>';
-  if(winners.length){main.appendChild(ceremonyPortraits(winners));}
-  else main.innerHTML+='<div class="ceremony-description">В этой номинации пока нет голосов.</div>';
-  const ending=document.createElement("div");ending.className="ceremony-congrats";ending.textContent=item.special?"Тарас Модин и Серафима Калачева — золотой тандем нашей команды.":(winners.length>1?"Поздравляем наших победителей!":"Поздравляем победителя!");main.querySelector(".ceremony-winner-stage").appendChild(ending);main.querySelector(".ceremony-winner-stage").insertAdjacentHTML("beforeend","</div>");
+  const winnerStage=main.querySelector(".ceremony-winner-stage");
+  if(winners.length){winnerStage.appendChild(ceremonyPortraits(winners));}
+  else winnerStage.insertAdjacentHTML("beforeend",'<div class="ceremony-description">В этой номинации пока нет голосов.</div>');
+  const ending=document.createElement("div");ending.className="ceremony-congrats";ending.textContent=item.special?"Тарас Модин и Серафима Калачева — золотой тандем нашей команды.":(winners.length>1?"Поздравляем наших победителей!":"Поздравляем победителя!");winnerStage.appendChild(ending);winnerStage.insertAdjacentHTML("beforeend","</div>");
   $("ceremonyPrimary").textContent=ceremonyIndex===ceremonyItems.length-1?"Завершить церемонию":"Следующая номинация";return;
  }
 }
