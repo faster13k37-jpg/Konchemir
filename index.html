@@ -55,6 +55,32 @@ header{padding-top:26px;padding-bottom:26px}
 .ceremony-note{color:#b9c8bd;font-size:12px;margin-top:20px}
 @keyframes sealFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
 @media(max-width:600px){.ceremony-top{padding:14px;font-size:9px}.ceremony-controls{gap:6px}.ceremony-controls .btn{min-width:0;padding:10px}.ceremony-main{padding-bottom:150px}.ceremony-person{width:min(220px,78vw)}}
+
+/* CEREMONY SCENES — unified luxury award presentation */
+.ceremony-main{position:relative;isolation:isolate}
+.ceremony-main:before{content:"";position:absolute;z-index:-1;left:50%;top:4%;width:min(78vw,850px);height:min(78vw,850px);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#d7ad4c12 0,#d7ad4c08 38%,transparent 70%);pointer-events:none}
+.ceremony-stage-mark{position:relative;width:clamp(118px,17vw,190px);height:clamp(118px,17vw,190px);margin:24px auto 30px;border:1px solid #d9b45f;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#d8ad4c35,#102719 68%);box-shadow:0 0 0 8px #d9b45f0d,0 0 55px #d9b45f24,inset 0 0 30px #d9b45f12}
+.ceremony-stage-mark:before,.ceremony-stage-mark:after{content:"";position:absolute;top:23%;height:55%;width:25%;border:2px solid #d9b45f;border-top-color:transparent;border-bottom-color:transparent;opacity:.85}
+.ceremony-stage-mark:before{left:9%;border-right:0;border-radius:90% 0 0 90%;transform:rotate(-12deg)}
+.ceremony-stage-mark:after{right:9%;border-left:0;border-radius:0 90% 90% 0;transform:rotate(12deg)}
+.ceremony-stage-mark span{font:clamp(58px,8vw,86px) Georgia;color:#f3d47b;text-shadow:0 0 28px #f3d47b88}
+.ceremony-index{font-size:11px;letter-spacing:.32em;color:#d9b45f;font-weight:700;margin-bottom:18px}
+.ceremony-category-title{font:clamp(38px,6.2vw,76px)/1.08 Georgia,serif;color:#fff1cf;text-shadow:0 5px 28px #0008;margin:12px auto 18px;max-width:1000px}
+.ceremony-category-description{font:italic clamp(18px,2.2vw,25px)/1.55 Georgia,serif;color:#dfd2b1;max-width:830px;margin:0 auto}
+.ceremony-divider{width:110px;height:1px;margin:28px auto;background:linear-gradient(90deg,transparent,#d9b45f,transparent)}
+.ceremony-suspense-title{font:clamp(42px,7vw,88px)/1.08 Georgia,serif;color:#fff0c8;text-shadow:0 0 40px #e7c36d55;margin:22px auto}
+.ceremony-suspense-sub{font:italic clamp(17px,2vw,23px) Georgia,serif;color:#d9c99f}
+.ceremony-winner-stage{position:relative;max-width:1000px;margin:20px auto;padding:30px 24px 28px;border:1px solid #d9b45f;border-radius:22px;background:linear-gradient(145deg,#1d432bdf,#08170ff2 72%);box-shadow:0 22px 80px #0008,inset 0 0 55px #d9b45f0b;overflow:hidden;animation:awardReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.ceremony-winner-stage:before{content:"";position:absolute;inset:9px;border:1px solid #d9b45f55;border-radius:15px;pointer-events:none}
+.ceremony-winner-stage:after{content:"✦";position:absolute;top:12px;left:50%;transform:translateX(-50%);color:#e6c36b;font-size:22px;text-shadow:0 0 18px #f7d878}
+.ceremony-winner-label{margin:18px 0 12px;letter-spacing:.34em}
+.ceremony-winner-title{font:clamp(30px,4.4vw,54px)/1.12 Georgia,serif;color:#fff0c8;margin:8px auto 20px}
+.ceremony-person{width:min(290px,42vw);padding:9px 9px 16px;border:1px solid #d9b45f88;border-radius:15px;background:linear-gradient(145deg,#d9b45f18,#07170f88);box-shadow:0 15px 40px #0008}
+.ceremony-person img{height:clamp(230px,40vh,410px);border-radius:9px;border:1px solid #e8ca79}
+.ceremony-person strong{font-size:clamp(21px,2.7vw,31px);text-shadow:0 2px 12px #000}
+.ceremony-congrats{font:italic clamp(19px,2.2vw,26px) Georgia,serif;color:#e8d9b6;margin:24px auto 0}
+.ceremony-finale-mark{font:clamp(90px,15vw,170px) Georgia;color:#e4bf62;text-shadow:0 0 50px #e4bf6280;margin:22px auto}
+@media(max-width:600px){.ceremony-winner-stage{padding:26px 12px 20px}.ceremony-person{width:min(240px,78vw)}}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -213,21 +239,21 @@ function renderCeremony(){
   $("ceremonyPrimary").textContent="Перейти к первой номинации";$("ceremonyBack").disabled=true;return;
  }
  $("ceremonyBack").disabled=ceremonyIndex<0;
- if(!item){ceremonyState="finished";main.innerHTML='<div class="ceremony-kicker">СПАСИБО, КОМАНДА</div><div class="ceremony-title">ЭТО БЫЛ<br>ВАШ ГОД</div><div class="ceremony-seal">✦</div><div class="ceremony-description">Каждый из вас — часть этой истории. До новых встреч на «Золотой накладной»!</div>';$("ceremonyPrimary").textContent="Показать финал";return}
+ if(!item){ceremonyState="finished";main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-kicker" style="margin-top:34px">СПАСИБО, КОМАНДА</div><div class="ceremony-title">ЭТО БЫЛ<br>ВАШ ГОД</div><div class="ceremony-finale-mark">✦</div><div class="ceremony-divider"></div><div class="ceremony-description">Каждый из вас — часть этой истории.<br>До новых встреч на «Золотой накладной»!</div>';$("ceremonyPrimary").textContent="Показать финал";return}
  if(ceremonyState==="nomination"){
-  main.innerHTML='<div class="ceremony-kicker">СЛЕДУЮЩАЯ НАГРАДА · '+String(ceremonyIndex+1).padStart(2,"0")+'</div><div class="ceremony-seal">✦</div><div class="ceremony-title">'+item.category+'</div><div class="ceremony-description">'+item.description+'</div>';
+  main.innerHTML='<div class="ceremony-index">НОМИНАЦИЯ · '+String(ceremonyIndex+1).padStart(2,"0")+'</div><div class="ceremony-stage-mark"><span>✦</span></div><div class="ceremony-category-title">'+item.category+'</div><div class="ceremony-divider"></div><div class="ceremony-category-description">'+item.description+'</div>';
   $("ceremonyPrimary").textContent="Создать интригу";return;
  }
  if(ceremonyState==="suspense"){
-  main.innerHTML='<div class="ceremony-kicker">И СЕГОДНЯ ЭТА НАГРАДА ДОСТАНЕТСЯ...</div><div class="ceremony-seal">✦</div><div class="ceremony-title">И ПОБЕДИТЕЛЬ<br>СТАНОВИТСЯ...</div><div class="ceremony-description">Момент, которого все ждали.</div>';
+  main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-stage-mark"><span>✦</span></div><div class="ceremony-suspense-sub">ЭТА НАГРАДА ДОСТАНЕТСЯ...</div><div class="ceremony-suspense-title">И ПОБЕДИТЕЛЬ<br>СТАНОВИТСЯ...</div><div class="ceremony-divider"></div><div class="ceremony-suspense-sub">Момент, которого все ждали</div>';
   $("ceremonyPrimary").textContent=item.special?"Открыть почётную награду":"Раскрыть победителя";return;
  }
  if(ceremonyState==="winner"){
   const winners=ceremonyWinnerList(item);
-  main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-winner-label">'+(item.special?"ПОЧЁТНАЯ НАГРАДА":"ПОБЕДИТЕЛЬ"+(winners.length>1?"И":"")+" НОМИНАЦИИ")+'</div><div class="ceremony-title">'+item.category+'</div>';
+  main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-winner-stage"><div class="ceremony-winner-label">'+(item.special?"ПОЧЁТНАЯ НАГРАДА":"ПОБЕДИТЕЛЬ"+(winners.length>1?"И":"")+" НОМИНАЦИИ")+'</div><div class="ceremony-winner-title">'+item.category+'</div>';
   if(winners.length){main.appendChild(ceremonyPortraits(winners));}
   else main.innerHTML+='<div class="ceremony-description">В этой номинации пока нет голосов.</div>';
-  const ending=document.createElement("div");ending.className="ceremony-description";ending.textContent=item.special?"Тарас Модин и Серафима Калачева — золотой тандем нашей команды.":(winners.length>1?"Поздравляем наших победителей!":"Поздравляем победителя!");main.appendChild(ending);
+  const ending=document.createElement("div");ending.className="ceremony-congrats";ending.textContent=item.special?"Тарас Модин и Серафима Калачева — золотой тандем нашей команды.":(winners.length>1?"Поздравляем наших победителей!":"Поздравляем победителя!");main.querySelector(".ceremony-winner-stage").appendChild(ending);main.querySelector(".ceremony-winner-stage").insertAdjacentHTML("beforeend","</div>");
   $("ceremonyPrimary").textContent=ceremonyIndex===ceremonyItems.length-1?"Завершить церемонию":"Следующая номинация";return;
  }
 }
