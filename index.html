@@ -49,7 +49,9 @@ $("participantMode").onclick=()=>{$("participantLogin").classList.remove("hidden
 $("adminMode").onclick=()=>{$("adminLogin").classList.remove("hidden");$("participantLogin").classList.add("hidden");message("loginNotice","")};
 $("loginBtn").onclick=async()=>{const name=$("personName").value;if(!name){message("loginNotice","Сначала выбери своё имя.","error");return}$("loginBtn").disabled=true;try{currentParticipant=name;choices={};$("welcome").textContent="Предварительный просмотр, "+name+"!";renderBallot();show("ballotSection")}catch(e){message("loginNotice",e.message,"error")}finally{$("loginBtn").disabled=false}};
 function renderBallot(){
-const host=$("ballot");host.innerHTML="";
+const host=$("ballot");
+if(!host) throw new Error("Не найден блок карточек номинаций");
+host.innerHTML="";
 const nominations=[
 ["Экстрасенс трек-номеров","Находит посылку по половине номера и одному слову из адреса."],
 ["Кладоискатель","Находит клиентов там, где все уже искали: в дедлайне конкурента, в комментариях на маркетплейсе и в переписке, которую клиент сам не помнит."],
@@ -61,12 +63,27 @@ const nominations=[
 ["Генератор позитива","Даже в самый загруженный день умудряется поднять настроение всему коллективу."],
 ["Служба спасения 24/7","Когда все уже мысленно написали «ну всё», этот человек приходит и каким-то образом всё решает."]
 ];
-nominations.forEach((n,i)=>{const card=document.createElement("div");card.className="panel";card.innerHTML='<div class="eyebrow">НОМИНАЦИЯ '+String(i+1).padStart(2,"0")+' / 09</div><h2>'+n[0]+'</h2><p class="muted">'+n[1]+'</p><div class="people"></div>';const people=card.querySelector(".people");previewParticipants.forEach(p=>{const b=document.createElement("div");b.className="person";const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[p.name]);img.alt="";img.loading="lazy";img.onerror=()=>{img.style.display="none"};const label=document.createElement("span");label.textContent=p.name;b.append(img,label);people.appendChild(b)});host.appendChild(card)});
-const special=document.createElement("div");special.className="panel";special.innerHTML='<div class="eyebrow">ПОЧЁТНАЯ НАГРАДА · БЕЗ ГОЛОСОВАНИЯ</div><h2>Золотой тандем</h2><p class="muted">За мудрое руководство, поддержку команды и умение вести коллектив к результату. Два человека — одна сильная команда.</p><div class="people"></div>';
-["Тарас Модин","Серафима Калачева"].forEach(name=>{const person=document.createElement("div");person.className="person";const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[name]);img.alt="";const label=document.createElement("span");label.textContent=name;person.append(img,label);special.querySelector(".people").append(person)});host.appendChild(special);
-$("progress").textContent="9 номинаций + почётная награда";if($("submitBtn"))$("submitBtn").disabled=true;
+nominations.forEach((n,i)=>{
+const card=document.createElement("div");card.className="panel";
+card.innerHTML='<div class="eyebrow">НОМИНАЦИЯ '+String(i+1).padStart(2,"0")+' / 09</div><h2>'+n[0]+'</h2><p class="muted">'+n[1]+'</p><div class="people"></div>';
+const people=card.querySelector(".people");
+previewParticipants.forEach(p=>{
+const person=document.createElement("div");person.className="person";
+const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[p.name]||"");img.alt="";img.loading="lazy";img.onerror=()=>{img.style.display="none"};
+const label=document.createElement("span");label.textContent=p.name;person.append(img,label);people.appendChild(person);
+});
+host.appendChild(card);
+});
+const special=document.createElement("div");special.className="panel";
+special.innerHTML='<div class="eyebrow">ПОЧЁТНАЯ НАГРАДА · БЕЗ ГОЛОСОВАНИЯ</div><h2>Золотой тандем</h2><p class="muted">За мудрое руководство, поддержку команды и умение вести коллектив к результату. Два человека — одна сильная команда.</p><div class="people"></div>';
+["Тарас Модин","Серафима Калачева"].forEach(name=>{
+const person=document.createElement("div");person.className="person";
+const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[name]||"");img.alt="";
+const label=document.createElement("span");label.textContent=name;person.append(img,label);special.querySelector(".people").append(person);
+});
+host.appendChild(special);
+const progress=$("progress");if(progress)progress.textContent="9 номинаций + почётная награда";
 }
-$("submitBtn") && ($("submitBtn").onclick=async()=>{if(Object.keys(choices).length!==8)return;if(!confirm("Отправить все 8 голосов? После отправки изменить их нельзя."))return;$("submitBtn").disabled=true;try{const payload={};Object.entries(choices).forEach(([k,v])=>payload[k]=v);await rpc("submit_ballot",{p_token:participantToken,p_choices:payload});show("doneSection")}catch(e){message("ballotNotice",e.message,"error");$("submitBtn").disabled=false}});
 $("participantLogout").onclick=$("doneLogout").onclick=()=>{participantToken=null;currentParticipant=null;choices={};show("loginSection");message("loginNotice","Вы вышли из системы.")};
 $("adminLoginBtn").onclick=async()=>{const password=$("adminPassword").value;if(!password){message("loginNotice","Введи пароль администратора.","error");return}$("adminLoginBtn").disabled=true;try{const r=await rpc("admin_login",{p_password:password});adminToken=r.token;$("adminPassword").value="";await refreshAdmin();show("adminSection")}catch(e){message("loginNotice",e.message,"error")}finally{$("adminLoginBtn").disabled=false}};
 async function refreshAdmin(){try{adminData=await rpc("admin_dashboard",{p_token:adminToken});$("votedCount").textContent=adminData.participants_voted;$("totalVotes").textContent=adminData.votes_total;$("leftCount").textContent=adminData.participants_total-adminData.participants_voted;$("voterList").innerHTML=adminData.voters.length?adminData.voters.map(n=>'<div style="padding:7px 0;border-bottom:1px solid #294633">'+n+'</div>').join(""):'<span class="muted">Пока никто не проголосовал.</span>';renderAdminAwards();message("adminNotice","Данные обновлены.","success")}catch(e){message("adminNotice",e.message,"error")}}
