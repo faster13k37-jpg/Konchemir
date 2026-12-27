@@ -121,6 +121,7 @@ header{padding-top:26px;padding-bottom:26px}
  <div class="ceremony-main" id="ceremonyMain"></div>
  <div class="ceremony-controls">
   <span class="ceremony-progress" id="ceremonyProgress">ЦЕРЕМОНИЯ</span>
+  <button class="btn secondary" id="ceremonySound" aria-pressed="true">Звук: вкл.</button>
   <button class="btn secondary" id="ceremonyBack">Назад</button>
   <button class="btn" id="ceremonyPrimary">Начать церемонию</button>
   <button class="btn secondary" id="ceremonyClose">Завершить показ</button>
@@ -218,6 +219,31 @@ const ceremonyDescriptions={
 "Генератор позитива":"Даже в самый загруженный день умудряется поднять настроение всему коллективу.",
 "Служба спасения 24/7":"Когда все уже мысленно написали «ну всё», этот человек приходит и каким-то образом всё решает."
 };
+let ceremonyAudio=null, ceremonySoundOn=true;
+function initCeremonyAudio(){
+ if(!ceremonySoundOn)return null;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+ if(!ceremonyAudio)ceremonyAudio=new AC();
+ if(ceremonyAudio.state==="suspended")ceremonyAudio.resume();
+ return ceremonyAudio;
+}
+function ceremonyTone(freq,start,duration,volume,type="sine"){
+ const ctx=initCeremonyAudio();if(!ctx)return;
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime+start);
+ gain.gain.setValueAtTime(.0001,ctx.currentTime+start);
+ gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+start+.045);
+ gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+start);osc.stop(ctx.currentTime+start+duration+.03);
+}
+function playCeremonyCue(kind){
+ if(!ceremonySoundOn)return;
+ if(kind==="open"){ceremonyTone(523,0,.55,.045);ceremonyTone(659,.16,.65,.04);ceremonyTone(784,.34,.9,.045);}
+ if(kind==="nomination"){ceremonyTone(392,0,.5,.025);ceremonyTone(587,.14,.7,.03);}
+ if(kind==="suspense"){ceremonyTone(196,0,.9,.035,"triangle");ceremonyTone(293,.28,.85,.025,"sine");}
+ if(kind==="winner"){ceremonyTone(523,0,.9,.055);ceremonyTone(659,.14,1,.05);ceremonyTone(784,.28,1.15,.055);ceremonyTone(1047,.48,1.35,.045);}
+ if(kind==="final"){ceremonyTone(392,0,.9,.04);ceremonyTone(523,.2,1,.045);ceremonyTone(659,.4,1.2,.05);ceremonyTone(784,.65,1.5,.045);}
+}
 let ceremonyItems=[], ceremonyIndex=-1, ceremonyState="intro";
 function buildCeremonyItems(){
  const results=(adminData?.results||[]).map(r=>({...r,description:ceremonyDescriptions[r.category]||""}));
@@ -265,7 +291,7 @@ function renderCeremony(){
   $("ceremonyPrimary").textContent="Перейти к первой номинации";$("ceremonyBack").disabled=true;return;
  }
  $("ceremonyBack").disabled=ceremonyIndex<0;
- if(!item){ceremonyState="finished";main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-kicker" style="margin-top:34px">СПАСИБО, КОМАНДА</div><div class="ceremony-title">ЭТО БЫЛ<br>ВАШ ГОД</div><div class="ceremony-finale-mark">✦</div><div class="ceremony-divider"></div><div class="ceremony-description">Каждый из вас — часть этой истории.<br>До новых встреч на «Золотой накладной»!</div>';$("ceremonyPrimary").textContent="Показать финал";return}
+ if(!item){ceremonyState="finished";playCeremonyCue("final");main.innerHTML='<div class="ceremony-kicker">ЗОЛОТАЯ НАКЛАДНАЯ · 2026</div><div class="ceremony-kicker" style="margin-top:34px">СПАСИБО, КОМАНДА</div><div class="ceremony-title">ЭТО БЫЛ<br>ВАШ ГОД</div><div class="ceremony-finale-mark">✦</div><div class="ceremony-divider"></div><div class="ceremony-description">Каждый из вас — часть этой истории.<br>До новых встреч на «Золотой накладной»!</div>';$("ceremonyPrimary").textContent="Показать финал";return}
  if(ceremonyState==="nomination"){
   main.innerHTML='<div class="ceremony-index">НОМИНАЦИЯ · '+String(ceremonyIndex+1).padStart(2,"0")+'</div><div class="ceremony-stage-mark"><span>✦</span></div><div class="ceremony-category-title">'+item.category+'</div><div class="ceremony-divider"></div><div class="ceremony-category-description">'+item.description+'</div>';
   $("ceremonyPrimary").textContent="Создать интригу";return;
@@ -285,10 +311,10 @@ function renderCeremony(){
   $("ceremonyPrimary").textContent=ceremonyIndex===ceremonyItems.length-1?"Завершить церемонию":"Следующая номинация";return;
  }
 }
-function openCeremony(){if(!adminToken||!adminData){message("adminNotice","Сначала войди как организатор и обнови данные.","error");return}buildCeremonyItems();ceremonyIndex=-1;ceremonyState="intro";$("ceremonyScreen").classList.add("active");renderCeremony()}
+function openCeremony(){if(!adminToken||!adminData){message("adminNotice","Сначала войди как организатор и обнови данные.","error");return}buildCeremonyItems();initCeremonyAudio();playCeremonyCue("open");ceremonyIndex=-1;ceremonyState="intro";$("ceremonyScreen").classList.add("active");renderCeremony()}
 async function ceremonyAdvance(){
  if(ceremonyState==="intro"){ceremonyIndex=0;ceremonyState="nomination";renderCeremony();return}
- if(ceremonyState==="nomination"){ceremonyState="suspense";renderCeremony();return}
+ if(ceremonyState==="nomination"){ceremonyState="suspense";playCeremonyCue("suspense");renderCeremony();return}
  if(ceremonyState==="suspense"){
   const item=ceremonyItems[ceremonyIndex];
   if(!item.special){
@@ -297,7 +323,7 @@ async function ceremonyAdvance(){
     try{await rpc("admin_reveal_category",{p_token:adminToken,p_category_id:item.category_id});adminData=await rpc("admin_dashboard",{p_token:adminToken});buildCeremonyItems()}catch(e){message("adminNotice","Не удалось раскрыть номинацию: "+e.message,"error");return}
    }
   }
-  ceremonyState="winner";renderCeremony();return;
+  ceremonyState="winner";playCeremonyCue("winner");renderCeremony();return;
  }
  if(ceremonyState==="winner"){
   if(ceremonyIndex>=ceremonyItems.length-1){ceremonyIndex=ceremonyItems.length;renderCeremony();return}
@@ -308,6 +334,7 @@ async function ceremonyAdvance(){
 function ceremonyBack(){if(ceremonyState==="winner"){ceremonyState="suspense"}else if(ceremonyState==="suspense"){ceremonyState="nomination"}else if(ceremonyState==="nomination"){if(ceremonyIndex===0){ceremonyIndex=-1;ceremonyState="intro"}else{ceremonyIndex--;ceremonyState="winner"}}renderCeremony()}
 function closeCeremony(){$("ceremonyScreen").classList.remove("active")}
 $("startCeremony").onclick=openCeremony;
+$("ceremonySound").onclick=()=>{ceremonySoundOn=!ceremonySoundOn;$("ceremonySound").textContent=ceremonySoundOn?"Звук: вкл.":"Звук: выкл.";$("ceremonySound").setAttribute("aria-pressed",String(ceremonySoundOn));if(ceremonySoundOn)initCeremonyAudio()};
 $("ceremonyPrimary").onclick=ceremonyAdvance;
 $("ceremonyBack").onclick=ceremonyBack;
 $("ceremonyClose").onclick=closeCeremony;
