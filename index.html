@@ -3,6 +3,27 @@
 <style>
 :root{--gold:#d9b45f;--cream:#f4e7c7;--muted:#aab9ad;--line:#345b40;--panel:#10281b;--bg:#07140d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#245d3c,#0c2418 52%,#07120c);color:#f6f2e8;font:15px/1.5 Arial,sans-serif;min-height:100vh}header,main{max-width:1100px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;letter-spacing:.13em;font-size:12px;font-weight:bold}.brand{display:flex;align-items:center;gap:10px}.seal{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}.tag{border:1px solid #80683c;color:var(--cream);padding:7px 12px;border-radius:30px;font-size:10px}.hero,.panel{border:1px solid #806b40;border-radius:18px;background:linear-gradient(145deg,#123b27ed,#09170fee);box-shadow:0 18px 55px #0005}.hero{text-align:center;padding:44px 18px 34px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.25em;font-weight:bold}.hero h1{font:clamp(38px,8vw,70px)/.98 Georgia,serif;color:var(--cream);margin:18px 0;text-shadow:0 4px 28px #d9b45f44}.hero p{font:italic 17px Georgia;color:#d0c3a5}.stats{display:flex;justify-content:center;gap:42px;margin-top:25px}.stat b{display:block;color:var(--gold);font:27px Georgia}.stat span{font-size:10px;color:var(--muted);letter-spacing:.12em}.section{margin-top:28px}.section h2{font:28px Georgia;color:var(--cream);font-weight:normal;margin:8px 0 16px}.panel{padding:22px;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}.card,.person{background:#10281b;border:1px solid var(--line);border-radius:12px;padding:15px;color:#f5efdf;text-align:left}.card{cursor:pointer;min-height:106px}.card:hover,.card.sel,.person.sel{border-color:var(--gold);background:#1a402b}.card strong{display:block;margin:8px 0 4px}.card small,.muted{color:var(--muted);font-size:12px}.num{color:var(--gold);font:13px Georgia}.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;margin:14px 0}.person{cursor:pointer}.btn{background:linear-gradient(120deg,#e4c978,#b18b42);border:0;color:#17170e;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:transparent;color:var(--cream);border:1px solid #80683c}.field{display:block;width:100%;max-width:430px;padding:12px 13px;margin:8px 0 14px;background:#07170f;color:white;border:1px solid #45664b;border-radius:8px;font:inherit}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notice{color:var(--gold);font-size:13px;margin-top:12px;white-space:pre-wrap}.error{color:#ffaaa0}.success{color:#a6e2b3}.hidden{display:none!important}.award{border:1px solid #4b6849;border-radius:12px;padding:15px;margin:12px 0;background:#0c2116}.winner{font:23px Georgia;color:var(--gold);margin:8px 0}.pill{display:inline-block;border:1px solid #80683c;border-radius:20px;padding:4px 9px;color:var(--cream);font-size:11px}footer{text-align:center;color:#8da08f;font-size:10px;letter-spacing:.15em;padding:28px}
 @media(max-width:600px){header{padding:14px}.stats{gap:20px}.hero{padding:34px 12px}.panel{padding:16px}.stats b{font-size:23px}}
+
+/* CDEK LUXURY REDESIGN */
+:root{--gold:#e7c36d;--cream:#fff4d8;--muted:#b9c8bd;--line:#456b50;--panel:#102b1d;--bg:#06130c}
+body{background:radial-gradient(ellipse at 50% -18%,#39704b 0,#102d1d 42%,#06130c 78%);font-family:Inter,Arial,sans-serif}
+header{padding-top:26px;padding-bottom:26px}
+.seal{width:44px;height:44px;font-size:23px;box-shadow:0 0 24px #d9b45f44}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:410px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#07170de8,#07170d8c),url('assets/hero-award.webp') center 58%/cover,linear-gradient(145deg,#17452d,#09170f);border-color:#c49c4d;box-shadow:0 22px 70px #0008,inset 0 0 55px #d9b45f12}
+.hero:after{content:"";position:absolute;inset:12px;border:1px solid #d9b45f55;border-radius:12px;pointer-events:none;z-index:-1}
+.hero h1{letter-spacing:.035em;text-shadow:0 5px 30px #000,0 0 35px #e7c36d44}
+.hero p{color:#f3e5c4}
+.panel{background:linear-gradient(145deg,#143b27f2,#091a10f5);border-color:#9a7c45;box-shadow:0 14px 42px #0005}
+.card,.person{background:linear-gradient(145deg,#173b28,#0c2116);border-color:#355b40;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover,.person:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0005}
+.person{display:flex;align-items:center;gap:11px;min-height:76px;padding:9px 12px;font-weight:600}
+.person img{width:54px;height:58px;object-fit:cover;object-position:center 30%;border-radius:9px;border:1px solid #b99550;flex:none;background:#203b2a}
+.person.sel{box-shadow:0 0 0 1px var(--gold),0 0 22px #d9b45f22}
+.btn{box-shadow:0 5px 18px #0004;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.section h2{letter-spacing:.01em}
+.award{background:linear-gradient(135deg,#173c28,#0a1d12);border-color:#80683c}
+@media(max-width:600px){.hero{min-height:360px}.person{min-height:68px}.person img{width:48px;height:52px}}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -15,6 +36,8 @@
 <script>
 const SUPABASE_URL="https://pdsbfjrrapjpwnkyjvwt.supabase.co";
 const SUPABASE_KEY="sb_publishable_Ixu_GBzX-YAskQnEJR83_g_POS51J3Y";
+const PHOTO_BASE="assets/";
+const photoFiles={"Серафима Калачева":"Серафима Калачева.webp","Тарас Модин":"Тарас Модин.webp","Юлия Кассина":"Юлия Кассина.webp","Татьяна Ключкина":"Татьяна Ключкина.webp","Ольга Осипова":"Ольга Осипова.webp","Валерия Смирнова":"Валерия Смирнова.webp","София Шевцова":"София Шевцова.webp","Наталья Карева":"Наталья Карева.webp","Людмила Диденко":"Людмила Диденко.webp","Людмила Лизунова":"Людмила Лизунова.webp","Анна Павленко":"Анна Павленко.webp","Эльвина Галимуллина":"Эльвина Галимуллина.webp","Юрий Кумашов":"Юрий Кумашов.webp","Евгения Шестакова":"Евгения Шестакова.webp","Екатерина Солдатова":"Екатерина Солдатова.webp","Дмитрий Соснов":"Дмитрий Соснов.webp"};
 const $=id=>document.getElementById(id);
 let catalog=null, choices={}, participantToken=null, adminToken=null, currentParticipant=null, adminData=null;
 async function rpc(name,args={}){const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:await res.text()}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}
