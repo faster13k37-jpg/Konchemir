@@ -246,7 +246,7 @@ async function loadCatalog(){
     if(!fresh||!Array.isArray(fresh.participants)||!fresh.participants.length||!Array.isArray(fresh.categories)||!fresh.categories.length)throw new Error("Сервер не вернул полный список участников и номинаций.");
     catalog=fresh;catalogLoadedAt=Date.now();
     $("personName").innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+p.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+p.name+'</option>').join("");
-    message("loginNotice","Список участников и номинаций загружен.","success");
+    message("loginNotice","");
     return true;
    }catch(e){
     lastError=e;
