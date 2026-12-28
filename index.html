@@ -174,7 +174,7 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
 <section class="hero"><div class="eyebrow">ЕЖЕГОДНАЯ ЦЕРЕМОНИЯ ПРИЗНАНИЯ</div><h1>ЗОЛОТАЯ<br>НАКЛАДНАЯ</h1><p>Год был непростым. Но вы его доставили.</p><div style="height:1px;background:linear-gradient(90deg,transparent,#d9b45f,transparent);max-width:340px;margin:22px auto"></div><div class="eyebrow">THE PEOPLE · THE STORIES · THE AWARDS</div><div class="stats"><div class="stat"><b>16</b><span>УЧАСТНИКОВ</span></div><div class="stat"><b>9 + 1</b><span>НОМИНАЦИЙ · СПЕЦНАГРАДА</span></div><div class="stat"><b>2026</b><span>ГОД ПРЕМИИ</span></div></div></section>
-<section class="section" id="loginSection"><div class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div><h2>Войти в премию</h2><div class="panel"><div class="row"><button class="btn" id="participantMode">Участник</button></div><div id="participantLogin"><label class="muted" for="personName">Выберите своё имя и фамилию</label><select class="field" id="personName"><option value="">Выберите своё имя</option><option value="Серафима Калачева">Серафима Калачева</option><option value="Тарас Модин">Тарас Модин</option><option value="Юлия Кассина">Юлия Кассина</option><option value="Татьяна Ключкина">Татьяна Ключкина</option><option value="Ольга Осипова">Ольга Осипова</option><option value="Валерия Смирнова">Валерия Смирнова</option><option value="София Шевцова">София Шевцова</option><option value="Наталья Карева">Наталья Карева</option><option value="Людмила Диденко">Людмила Диденко</option><option value="Людмила Лизунова">Людмила Лизунова</option><option value="Анна Павленко">Анна Павленко</option><option value="Эльвина Галимуллина">Эльвина Галимуллина</option><option value="Юрий Кумашов">Юрий Кумашов</option><option value="Евгения Шестакова">Евгения Шестакова</option><option value="Екатерина Солдатова">Екатерина Солдатова</option><option value="Дмитрий Соснов">Дмитрий Соснов</option></select><button class="btn" id="loginBtn">Продолжить</button></div><div id="adminLogin" class="hidden admin-login-popover"><label class="muted" for="adminPassword">Пароль организатора</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль администратора"><button class="btn" id="adminLoginBtn">Войти в закрытую панель</button></div><div class="notice" id="loginNotice" role="status"></div></div></section>
+<section class="section" id="loginSection"><div class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div><h2>Войти в премию</h2><div class="panel"><div class="row"><button class="btn" id="participantMode">Участник</button></div><div id="participantLogin"><label class="muted" for="personName">Выберите своё имя и фамилию</label><select class="field" id="personName" disabled><option value="">Загружаем список участников…</option></select><button class="btn" id="loginBtn" disabled>Продолжить</button></div><div id="adminLogin" class="hidden admin-login-popover"><label class="muted" for="adminPassword">Пароль организатора</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль администратора"><button class="btn" id="adminLoginBtn">Войти в закрытую панель</button></div><div class="notice" id="loginNotice" role="status"></div></div></section>
 <section class="section hidden" id="ballotSection"><div class="eyebrow">ВАШ ГОЛОС ИМЕЕТ ЗНАЧЕНИЕ</div><h2 id="welcome"></h2><p class="muted">Выбери по одному человеку в каждой из девяти номинаций. Можно голосовать за себя. После отправки изменить выбор нельзя.</p><div id="ballot"></div><div class="panel"><div class="row"><span class="pill" id="progress">0 из 9 выбрано</span><button class="btn" id="submitBtn" disabled>Отправить 9 голосов</button><button class="btn secondary" id="participantLogout">Выйти</button></div><div class="notice" id="ballotNotice"></div></div></section>
 <section class="section hidden" id="doneSection"><div class="panel"><div class="eyebrow">БЛАГОДАРИМ ЗА УЧАСТИЕ</div><h2>Ваш голос принят!</h2><p class="muted">Ваш бюллетень сохранён. Спасибо за участие!</p><button class="btn secondary" id="doneLogout">Выйти</button></div></section>
 <section class="section hidden" id="adminSection"><div class="eyebrow">PRIVATE · ORGANIZER ONLY</div><h2>Панель организатора</h2><div class="panel"><div class="stats"><div class="stat"><b id="votedCount">—</b><span>ПРОГОЛОСОВАЛИ</span></div><div class="stat"><b id="totalVotes">—</b><span>ГОЛОСОВ</span></div><div class="stat"><b id="leftCount">—</b><span>ОСТАЛОСЬ</span></div></div><div class="row" style="margin-top:20px"><button class="btn" id="refreshAdmin">Обновить данные</button><button class="btn secondary" id="adminLogout">Выйти</button></div><div class="notice" id="adminNotice"></div></div><div class="section"><h2>Участники</h2><div class="panel" id="voterList"></div></div><div class="panel ceremony-launch"><div class="eyebrow">LIVE · AWARDS NIGHT</div><h2 style="margin:8px 0">Церемония награждения</h2><p class="muted">Полноэкранная сцена для демонстрации в Zoom. Ты сам объявляешь номинации и управляешь раскрытием победителей.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="startCeremony">✦ Запустить церемонию</button><button class="btn secondary" id="startRehearsal">▷ Запустить репетицию</button></div></div><div class="section"><h2>Конверты победителей</h2><p class="muted">Результаты доступны только организатору. Нажимай «Раскрыть» во время церемонии.</p><div id="adminAwards"></div></div></section>
@@ -280,45 +280,51 @@ const PHOTO_BASE="assets/";
 const photoFiles={"Серафима Калачева":"Серафима Калачева.webp","Тарас Модин":"Тарас Модин.webp","Юлия Кассина":"Юлия Кассина.webp","Татьяна Ключкина":"Татьяна Ключкина.webp","Ольга Осипова":"Ольга Осипова.webp","Валерия Смирнова":"Валерия Смирнова.webp","София Шевцова":"София Шевцова.webp","Наталья Карева":"Наталья Карева.webp","Людмила Диденко":"Людмила Диденко.webp","Людмила Лизунова":"Людмила Лизунова.webp","Анна Павленко":"Анна Павленко.webp","Эльвина Галимуллина":"Эльвина Галимуллина.webp","Юрий Кумашов":"Юрий Кумашов.webp","Евгения Шестакова":"Евгения Шестакова.webp","Екатерина Солдатова":"Екатерина Солдатова.webp","Дмитрий Соснов":"Дмитрий Соснов.webp"};
 const $=id=>document.getElementById(id);
 const previewParticipants=["Серафима Калачева","Тарас Модин","Юлия Кассина","Татьяна Ключкина","Ольга Осипова","Валерия Смирнова","София Шевцова","Наталья Карева","Людмила Диденко","Людмила Лизунова","Анна Павленко","Эльвина Галимуллина","Юрий Кумашов","Евгения Шестакова","Екатерина Солдатова","Дмитрий Соснов"].map((name,i)=>({id:String(i+1),name}));
-let catalog={participants:previewParticipants,categories:[]}, choices={}, participantToken=null, adminToken=null, currentParticipant=null, adminData=null;
-async function rpc(name,args={},timeoutMs=12000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);try{const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:"Сервер вернул некорректный ответ."}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}catch(e){if(e.name==="AbortError")throw new Error("Сервер не ответил за 12 секунд. Проверьте соединение и повторите попытку.");throw e}finally{clearTimeout(timer)}}
+let catalog={participants:[],categories:[]}, choices={}, participantToken=null, adminToken=null, currentParticipant=null, adminData=null;
+async function rpc(name,args={},timeoutMs=20000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);try{const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:"Сервер вернул некорректный ответ."}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}catch(e){if(e.name==="AbortError")throw new Error("Сервер не ответил за 20 секунд. Проверьте соединение и повторите попытку.");throw e}finally{clearTimeout(timer)}}
 function message(id,text,kind=""){const el=$(id);el.textContent=text;el.className="notice "+kind}
 function show(id){["loginSection","ballotSection","doneSection","adminSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 let catalogLoading=false,catalogLoadedAt=0;
 async function loadCatalog(){
  if(catalogLoading)return false;
  catalogLoading=true;
- const notice=$("loginNotice");
+ const notice=$("loginNotice"),select=$("personName"),login=$("loginBtn");
  let lastError=null;
+ login.disabled=true;select.disabled=true;
+ select.innerHTML='<option value="">Подключаемся к серверу…</option>';
  try{
-  for(let attempt=1;attempt<=5;attempt++){
+  for(let attempt=1;attempt<=6;attempt++){
    try{
-    if(!navigator.onLine)throw new Error("Нет подключения к интернету.");
-    const fresh=await rpc("public_catalog",{},12000);
-    if(!fresh||!Array.isArray(fresh.participants)||!fresh.participants.length||!Array.isArray(fresh.categories)||!fresh.categories.length)throw new Error("Сервер не вернул полный список участников и номинаций.");
+    if(!navigator.onLine)throw new Error("Браузер сообщает, что нет подключения к интернету.");
+    const fresh=await rpc("public_catalog",{},20000);
+    if(!fresh||!Array.isArray(fresh.participants)||fresh.participants.length!==16||!Array.isArray(fresh.categories)||fresh.categories.length!==9)throw new Error("Сервер ответил, но каталог неполный: ожидалось 16 участников и 9 номинаций.");
+    if(fresh.participants.some(p=>!p||!p.id||!p.name)||fresh.categories.some(c=>!c||!c.id||!c.name))throw new Error("В каталоге есть записи без обязательных полей.");
     catalog=fresh;catalogLoadedAt=Date.now();
-    $("personName").innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+p.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+p.name+'</option>').join("");
+    select.innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+String(p.name).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")+'">'+String(p.name).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</option>').join("");
+    select.disabled=false;login.disabled=false;
     message("loginNotice","");
     return true;
    }catch(e){
     lastError=e;
-    if(attempt<5){
-     message("loginNotice","Подключаемся к каталогу… попытка "+(attempt+1)+" из 5.");
-     await new Promise(resolve=>setTimeout(resolve,Math.min(1000*Math.pow(2,attempt-1),8000)));
+    if(attempt<6){
+     message("loginNotice","Связываемся с сервером номинаций… ("+attempt+"/6)");
+     await new Promise(resolve=>setTimeout(resolve,Math.min(1200*Math.pow(1.7,attempt-1),10000)));
     }
    }
   }
   catalog={participants:[],categories:[]};
-  message("loginNotice","Не удалось загрузить список с сервера: "+(lastError?.message||"ошибка соединения")+". Проверьте интернет или нажмите «Повторить загрузку».","error");
+  select.innerHTML='<option value="">Список временно недоступен</option>';
+  select.disabled=true;login.disabled=true;
+  message("loginNotice","Не удалось получить каталог из базы данных. "+(lastError?.message||"Неизвестная ошибка")+" Нажмите «Повторить загрузку» через несколько секунд.");
   const retry=document.createElement("button");
   retry.type="button";retry.className="btn secondary";retry.style.marginTop="10px";
   retry.textContent="Повторить загрузку";
-  retry.onclick=()=>loadCatalog();
+  retry.onclick=()=>{retry.disabled=true;retry.textContent="Повторяем подключение…";loadCatalog()};
   notice.appendChild(retry);
   return false;
  }finally{catalogLoading=false}
 }
-$("participantMode").onclick=()=>{$("participantLogin").classList.remove("hidden");$("adminLogin").classList.add("hidden");message("loginNotice","")};
+$("participantMode").onclick=()=>{$("participantLogin").classList.remove("hidden");$("adminLogin").classList.add("hidden");if(!catalogLoadedAt)loadCatalog()};
 $("adminMode").onclick=()=>{$("adminLogin").classList.toggle("hidden");message("loginNotice","");if(!$("adminLogin").classList.contains("hidden"))$("adminPassword").focus()};
 $("loginBtn").onclick=async()=>{const name=$("personName").value;if(!name){message("loginNotice","Сначала выбери своё имя.","error");return}if(!catalog.categories?.length){message("loginNotice","Список номинаций не загружен. Обнови страницу или проверь обновление базы данных.","error");return}$("loginBtn").disabled=true;try{const r=await rpc("participant_login_by_name",{p_name:name});participantToken=r.token;currentParticipant=r.name;choices={};if(r.has_voted){show("doneSection")}else{$("welcome").textContent="Здравствуйте, "+r.name+"!";renderBallot();show("ballotSection")}}catch(e){message("loginNotice",e.message,"error")}finally{$("loginBtn").disabled=false}};
 function renderBallot(){
