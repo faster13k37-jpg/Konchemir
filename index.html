@@ -107,6 +107,42 @@ header{padding-top:26px;padding-bottom:26px}
 @keyframes congratsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes goldSweep{0%{transform:translateX(-130%);opacity:0}20%{opacity:1}100%{transform:translateX(130%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ceremony-winner-stage,.ceremony-winner-stage *{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
+/* New Year vote-submission scene */
+.submit-scene{position:fixed;inset:0;z-index:24000;display:grid;place-items:center;padding:18px;background:rgba(3,13,8,.86);backdrop-filter:blur(10px)}
+.submit-scene__card{position:relative;width:min(760px,100%);overflow:hidden;padding:clamp(22px,4vw,38px);border:1px solid #b7944c;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#1c5838,#0b2115 70%);box-shadow:0 28px 90px #0009;text-align:center}
+.submit-scene__eyebrow{color:#e2c273;font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+.submit-scene__title{margin:12px 0 8px;color:#f4e7c7;font:clamp(25px,4vw,38px)/1.12 Georgia,serif}
+.submit-scene__message{min-height:26px;margin:0;color:#c9d7cb;font-size:14px}
+.submit-scene__stage{display:grid;grid-template-columns:1fr 110px 1fr;align-items:center;gap:12px;max-width:600px;margin:24px auto 12px;min-height:190px}
+.grinch-burglar{justify-self:center;width:min(100%,190px);transform-origin:60% 80%}
+.grinch-burglar svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 12px #0006)}
+.grinch-arm{transform-box:fill-box;transform-origin:8% 50%}
+.golden-envelope{justify-self:center;width:98px;height:76px;position:relative;display:grid;place-items:center;border:2px solid #e5c36e;border-radius:8px;background:linear-gradient(145deg,#f8e4a1,#c28c37);box-shadow:0 10px 26px #0006;color:#503813;z-index:2}
+.golden-envelope svg{width:78px;height:58px}
+.golden-envelope span{position:absolute;bottom:5px;font-size:7px;font-weight:900;letter-spacing:.12em}
+.cdek-van{justify-self:center;width:min(100%,190px)}
+.cdek-van svg{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 12px #0006)}
+.submit-scene__caption{color:#e7c76e;font-size:11px;font-weight:900;letter-spacing:.19em;text-transform:uppercase}
+.submit-scene__close{margin-top:20px}
+.submit-scene.is-sending .grinch-burglar{animation:grinchSneak .8s ease-in-out infinite alternate}
+.submit-scene.is-sending .grinch-arm{animation:grinchReach .65s ease-in-out infinite alternate}
+.submit-scene.is-sending .golden-envelope{animation:envelopeSnatch .9s ease-in-out infinite}
+.submit-scene.is-success .grinch-burglar{animation:grinchOops .75s ease-out both}
+.submit-scene.is-success .golden-envelope{animation:envelopeDeliver 1.15s cubic-bezier(.2,.75,.25,1) both}
+.submit-scene.is-success .cdek-van{animation:vanReady .8s ease-in-out both}
+.submit-scene.is-success .submit-scene__caption{color:#f1d47d;text-shadow:0 0 18px #e5c36e66}
+.submit-scene.is-error .golden-envelope{animation:envelopeWarn .5s ease-in-out 2}
+@keyframes grinchSneak{from{transform:translateX(0) rotate(-2deg)}to{transform:translateX(12px) rotate(3deg)}}
+@keyframes grinchReach{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}
+@keyframes envelopeSnatch{0%,100%{transform:translateX(0) rotate(0)}35%{transform:translateX(-24px) rotate(-15deg)}65%{transform:translateX(-10px) rotate(8deg)}}
+@keyframes grinchOops{0%{transform:translateX(12px) rotate(3deg)}45%{transform:translateX(-8px) rotate(-8deg)}100%{transform:translateX(0) rotate(0)}}
+@keyframes envelopeDeliver{0%{transform:translateX(-12px) rotate(-12deg) scale(1)}45%{transform:translateX(44px) translateY(-34px) rotate(18deg) scale(.9)}100%{transform:translateX(115px) translateY(0) rotate(0) scale(.42);opacity:.12}}
+@keyframes vanReady{0%{transform:translateX(0)}35%{transform:translateX(7px)}100%{transform:translateX(0);filter:drop-shadow(0 0 18px #e8c76b88)}}
+@keyframes envelopeWarn{0%,100%{transform:translateX(0)}50%{transform:translateX(7px) rotate(7deg)}}
+@media(max-width:520px){.submit-scene__stage{grid-template-columns:1fr 72px 1fr;gap:4px;min-height:145px;margin:18px auto 12px}.golden-envelope{width:68px;height:58px}.golden-envelope svg{width:58px}.grinch-burglar{width:130px}.cdek-van{width:132px}.submit-scene__card{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){.submit-scene *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -116,6 +152,63 @@ header{padding-top:26px;padding-bottom:26px}
 <section class="section hidden" id="doneSection"><div class="panel"><div class="eyebrow">БЛАГОДАРИМ ЗА УЧАСТИЕ</div><h2>Ваш голос принят!</h2><p class="muted">Ваш бюллетень сохранён. Спасибо за участие!</p><button class="btn secondary" id="doneLogout">Выйти</button></div></section>
 <section class="section hidden" id="adminSection"><div class="eyebrow">PRIVATE · ORGANIZER ONLY</div><h2>Панель организатора</h2><div class="panel"><div class="stats"><div class="stat"><b id="votedCount">—</b><span>ПРОГОЛОСОВАЛИ</span></div><div class="stat"><b id="totalVotes">—</b><span>ГОЛОСОВ</span></div><div class="stat"><b id="leftCount">—</b><span>ОСТАЛОСЬ</span></div></div><div class="row" style="margin-top:20px"><button class="btn" id="refreshAdmin">Обновить данные</button><button class="btn secondary" id="adminLogout">Выйти</button></div><div class="notice" id="adminNotice"></div></div><div class="section"><h2>Участники</h2><div class="panel" id="voterList"></div></div><div class="panel ceremony-launch"><div class="eyebrow">LIVE · AWARDS NIGHT</div><h2 style="margin:8px 0">Церемония награждения</h2><p class="muted">Полноэкранная сцена для демонстрации в Zoom. Ты сам объявляешь номинации и управляешь раскрытием победителей.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="startCeremony">✦ Запустить церемонию</button><button class="btn secondary" id="startRehearsal">▷ Запустить репетицию</button></div></div><div class="section"><h2>Конверты победителей</h2><p class="muted">Результаты доступны только организатору. Нажимай «Раскрыть» во время церемонии.</p><div id="adminAwards"></div></div></section>
 </main>
+
+<div id="submitScene" class="submit-scene hidden" aria-hidden="true">
+ <section class="submit-scene__card" role="dialog" aria-modal="true" aria-labelledby="submitSceneTitle">
+  <div class="submit-scene__eyebrow">ЗОЛОТАЯ НАКЛАДНАЯ · НОВОГОДНЯЯ ДОСТАВКА</div>
+  <h2 class="submit-scene__title" id="submitSceneTitle">ГРИНЧ ОХОТИТСЯ ЗА ГОЛОСАМИ!</h2>
+  <p class="submit-scene__message" id="submitSceneMessage">Он заметил твой золотой бюллетень...</p>
+  <div class="submit-scene__stage">
+   <div class="grinch-burglar" aria-hidden="true">
+    <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+     <path d="M50 205c-8-32 2-57 24-68h83c24 13 32 39 22 68z" fill="#267b3d" stroke="#174d2d" stroke-width="4"/>
+     <path d="M69 143c17 12 60 14 94 0l14 21c-29 22-92 23-121 0z" fill="#b52e25"/>
+     <path d="M56 80 27 67l13 37M162 79l30-16-11 42" fill="#37a84f" stroke="#176334" stroke-width="5" stroke-linejoin="round"/>
+     <ellipse cx="111" cy="91" rx="62" ry="69" fill="#43b94f" stroke="#176334" stroke-width="5"/>
+     <path d="M58 44 47 24l24 12 9-24 16 24 20-24 8 27 25-13-5 28" fill="#44bd51" stroke="#176334" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M58 63c16-20 39-26 66-21 13 2 26 9 38 20-19-7-31-8-46-3-18-6-37-5-58 4z" fill="#2b873d"/>
+     <path d="M75 83c12-12 26-13 39-3-12-2-23 0-34 8z" fill="#fff0b3"/>
+     <path d="M119 80c14-10 28-7 38 5-12-4-23-4-34 1z" fill="#fff0b3"/>
+     <ellipse cx="96" cy="88" rx="7" ry="10" fill="#b47d19"/><ellipse cx="137" cy="87" rx="7" ry="10" fill="#b47d19"/>
+     <circle cx="97" cy="88" r="3.5" fill="#172317"/><circle cx="138" cy="87" r="3.5" fill="#172317"/>
+     <path d="M78 75c12-9 24-11 37-5M119 70c12-7 25-5 37 4" fill="none" stroke="#174d2d" stroke-width="7" stroke-linecap="round"/>
+     <path d="M91 109c16 17 35 20 55 3-7 24-42 33-55-3z" fill="#6f241e" stroke="#174d2d" stroke-width="3"/>
+     <path d="M101 116h34l-4 9h-26z" fill="#fff5d8"/>
+     <path d="M48 31c15-26 43-32 74-22 15 5 26 17 33 32-28-9-66-7-107-10z" fill="#c8322c" stroke="#84211d" stroke-width="4"/>
+     <path d="M47 35c31 3 74 1 112 8l-4 14c-39-6-77-5-112-8z" fill="#fff3dc"/>
+     <circle cx="53" cy="32" r="13" fill="#fff3dc"/><circle cx="155" cy="43" r="11" fill="#fff3dc"/>
+     <path class="grinch-arm" d="M151 143c17-8 28-4 39 5l17 16" fill="none" stroke="#43b94f" stroke-width="16" stroke-linecap="round"/>
+     <circle cx="210" cy="166" r="12" fill="#43b94f" stroke="#176334" stroke-width="3"/>
+     <path d="m204 164 6-8m0 10 8-6" stroke="#d6efc9" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </div>
+   <div class="golden-envelope" aria-hidden="true">
+    <svg viewBox="0 0 100 70" fill="none">
+     <rect x="4" y="8" width="92" height="54" rx="5" fill="#f8e6ad" stroke="#76501e" stroke-width="2"/>
+     <path d="m6 12 44 31 44-31" stroke="#b27a2b" stroke-width="3" fill="none"/>
+     <path d="m6 59 33-25m55 25L61 34" stroke="#b27a2b" stroke-width="2" fill="none"/>
+     <path d="m50 19 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#c49743"/>
+    </svg>
+    <span>9 ГОЛОСОВ</span>
+   </div>
+   <div class="cdek-van" aria-hidden="true">
+    <svg viewBox="0 0 210 130" xmlns="http://www.w3.org/2000/svg">
+     <path d="M12 32h116c8 0 13 6 13 14v48H12z" fill="#f2d17a" stroke="#9b7332" stroke-width="4"/>
+     <path d="M141 59h33l25 29v6h-58z" fill="#e9c56d" stroke="#9b7332" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M151 65h20l16 19h-36z" fill="#173c2b"/>
+     <path d="M22 47h93" stroke="#b32f28" stroke-width="6"/>
+     <text x="65" y="76" text-anchor="middle" font-size="25" font-family="Arial,sans-serif" font-weight="900" fill="#173c2b">CDEK</text>
+     <circle cx="53" cy="98" r="16" fill="#16251c" stroke="#e8d7a8" stroke-width="5"/><circle cx="53" cy="98" r="6" fill="#bcc2b8"/>
+     <circle cx="169" cy="98" r="16" fill="#16251c" stroke="#e8d7a8" stroke-width="5"/><circle cx="169" cy="98" r="6" fill="#bcc2b8"/>
+     <path d="M16 89h17m145 0h18" stroke="#f5e7c6" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+   </div>
+  </div>
+  <div class="submit-scene__caption" id="submitSceneCaption">ОПЕРАЦИЯ «ГОЛОСА ПОД ЗАЩИТОЙ»</div>
+  <button type="button" class="btn secondary submit-scene__close hidden" id="submitSceneClose">Вернуться к бюллетеню</button>
+ </section>
+</div>
+
 <div id="ceremonyScreen" aria-live="polite">
  <div class="ceremony-top"><span>✦ ЗОЛОТАЯ НАКЛАДНАЯ</span><span>CDEK · 2026</span></div>
  <div class="ceremony-main" id="ceremonyMain"></div>
@@ -192,7 +285,46 @@ $("progress").textContent=Object.keys(choices).length+" из 9 выбрано";
 $("submitBtn").disabled=Object.keys(choices).length!==9;
 }
 $("participantLogout").onclick=$("doneLogout").onclick=()=>{participantToken=null;currentParticipant=null;choices={};show("loginSection");message("loginNotice","Вы вышли из системы.")};
-$("submitBtn").onclick=async()=>{if(Object.keys(choices).length!==9)return;if(!confirm("Отправить все 9 голосов? После отправки изменить их нельзя."))return;$("submitBtn").disabled=true;try{const payload={};Object.entries(choices).forEach(([k,v])=>payload[k]=v);await rpc("submit_ballot",{p_token:participantToken,p_choices:payload});show("doneSection")}catch(e){message("ballotNotice",e.message,"error");$("submitBtn").disabled=false}};
+$("submitBtn").onclick=async()=>{
+ if(Object.keys(choices).length!==9)return;
+ if(!confirm("Отправить все 9 голосов? После отправки изменить их нельзя."))return;
+ $("submitBtn").disabled=true;
+ const scene=$("submitScene");
+ const closeScene=()=>{scene.classList.add("hidden");scene.classList.remove("is-sending","is-success","is-error");scene.setAttribute("aria-hidden","true")};
+ scene.classList.remove("hidden","is-success","is-error");
+ scene.classList.add("is-sending");
+ scene.setAttribute("aria-hidden","false");
+ $("submitSceneTitle").textContent="ГРИНЧ ОХОТИТСЯ ЗА ГОЛОСАМИ!";
+ $("submitSceneMessage").textContent="Он заметил твой золотой бюллетень и пытается его утащить...";
+ $("submitSceneCaption").textContent="ОПЕРАЦИЯ «ГОЛОСА ПОД ЗАЩИТОЙ»";
+ $("submitSceneClose").classList.add("hidden");
+ try{
+  const payload={};
+  Object.entries(choices).forEach(([k,v])=>payload[k]=v);
+  await Promise.all([
+   rpc("submit_ballot",{p_token:participantToken,p_choices:payload}),
+   new Promise(resolve=>setTimeout(resolve,950))
+  ]);
+  scene.classList.remove("is-sending");
+  scene.classList.add("is-success");
+  $("submitSceneTitle").textContent="НЕ ВЫШЛО, ГРИНЧ!";
+  $("submitSceneMessage").textContent="Конверт уже в пути. Твои голоса надёжно доставлены!";
+  $("submitSceneCaption").textContent="СДЭК ДОСТАВИЛ БЮЛЛЕТЕНЬ!";
+  await new Promise(resolve=>setTimeout(resolve,1450));
+  closeScene();
+  show("doneSection");
+ }catch(e){
+  scene.classList.remove("is-sending","is-success");
+  scene.classList.add("is-error");
+  $("submitSceneTitle").textContent="ГРИНЧ УСТРОИЛ ПОМЕХИ!";
+  $("submitSceneMessage").textContent="Сервер не подтвердил сохранение бюллетеня. Не закрывай страницу, проверь соединение.";
+  $("submitSceneCaption").textContent="ОТПРАВКА НЕ ПОДТВЕРЖДЕНА";
+  $("submitSceneClose").classList.remove("hidden");
+  message("ballotNotice","Не удалось подтвердить отправку: "+e.message,"error");
+  $("submitBtn").disabled=false;
+ }
+};
+$("submitSceneClose").onclick=()=>{$("submitScene").classList.add("hidden");$("submitScene").classList.remove("is-sending","is-success","is-error");$("submitScene").setAttribute("aria-hidden","true")};
 $("adminLoginBtn").onclick=async()=>{const password=$("adminPassword").value;if(!password){message("loginNotice","Введи пароль администратора.","error");return}$("adminLoginBtn").disabled=true;try{const r=await rpc("admin_login",{p_password:password});adminToken=r.token;$("adminPassword").value="";await refreshAdmin();show("adminSection")}catch(e){message("loginNotice",e.message,"error")}finally{$("adminLoginBtn").disabled=false}};
 async function refreshAdmin(){try{adminData=await rpc("admin_dashboard",{p_token:adminToken});$("votedCount").textContent=adminData.participants_voted;$("totalVotes").textContent=adminData.votes_total;$("leftCount").textContent=adminData.participants_total-adminData.participants_voted;$("voterList").innerHTML=adminData.voters.length?adminData.voters.map(n=>'<div style="padding:7px 0;border-bottom:1px solid #294633">'+n+'</div>').join(""):'<span class="muted">Пока никто не проголосовал.</span>';renderAdminAwards();message("adminNotice","Данные обновлены.","success")}catch(e){message("adminNotice",e.message,"error")}}
 function renderAdminAwards(){
