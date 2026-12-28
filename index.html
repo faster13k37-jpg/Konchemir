@@ -230,17 +230,20 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 @media(prefers-reduced-motion:reduce){.dispatch-van{animation:none;offset-path:none;left:5px;top:5px}.ballot-dispatch-panel.is-dispatching .dispatch-van{left:calc(50% - 31px);top:25px;transform:scale(1.13)}}
 
 .vasin-wrap{position:relative;display:inline-flex;vertical-align:middle;margin:0 16px 8px;align-items:center;justify-content:center;min-width:118px}
-.vasin-mascot{width:128px;height:112px;padding:0;border:0;background:transparent;cursor:pointer;transform:rotate(8deg);transform-origin:50% 75%;transition:transform .35s ease,filter .25s ease;filter:drop-shadow(0 7px 8px #0007)}
-.vasin-mascot svg{width:100%;height:100%;overflow:visible}
+.vasin-mascot{position:relative;width:178px;height:142px;padding:0;border:0;background:transparent;cursor:pointer;transform:rotate(2deg);transform-origin:50% 75%;transition:transform .35s ease,filter .25s ease;filter:drop-shadow(0 7px 8px #0007);overflow:visible}
+.vasin-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .28s ease,transform .38s ease}
+.vasin-idle{opacity:1;transform:translateY(3px) scale(1)}
+.vasin-awake{opacity:0;transform:translateY(10px) scale(.94)}
+.vasin-wrap.is-talking .vasin-idle{opacity:0;transform:translateY(8px) scale(.94)}
+.vasin-wrap.is-talking .vasin-awake{opacity:1;transform:translateY(0) scale(1.04)}
 .vasin-label{position:absolute;left:50%;bottom:100%;transform:translate(-50%,5px);opacity:0;pointer-events:none;background:#fff2cf;color:#21432d;border:1px solid #d9b45f;border-radius:20px;padding:5px 11px;font-size:11px;font-weight:900;white-space:nowrap;transition:opacity .2s,transform .2s;box-shadow:0 5px 15px #0005}
 .vasin-wrap:hover .vasin-label,.vasin-wrap:focus-within .vasin-label{opacity:1;transform:translate(-50%,-4px)}
 .vasin-speech{position:absolute;left:50%;bottom:calc(100% + 28px);width:220px;transform:translate(-50%,8px) scale(.92);opacity:0;pointer-events:none;background:#fff4d8;color:#233c2b;border:2px solid #d9b45f;border-radius:14px;padding:10px 12px;font:italic 14px Georgia,serif;box-shadow:0 10px 28px #0007;transition:opacity .2s,transform .2s}
 .vasin-speech:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff4d8;border-right:2px solid #d9b45f;border-bottom:2px solid #d9b45f;transform:translateX(-50%) rotate(45deg)}
 .vasin-wrap.is-talking .vasin-mascot{transform:rotate(-7deg) translateY(-8px) scale(1.06);filter:drop-shadow(0 0 13px #d9b45f88)}
-.vasin-wrap.is-talking .vasin-head{transform:rotate(-19deg);transform-origin:110px 85px;animation:vasinNod .55s ease-in-out 2}
 .vasin-wrap.is-talking .vasin-speech{opacity:1;transform:translate(-50%,0) scale(1)}
 @keyframes vasinNod{0%,100%{transform:rotate(-19deg)}50%{transform:rotate(-8deg) translateY(-4px)}}
-@media(max-width:600px){.vasin-wrap{margin:0 5px}.vasin-mascot{width:104px;height:94px}.vasin-speech{width:190px}}
+@media(max-width:600px){.vasin-wrap{margin:0 5px}.vasin-mascot{width:145px;height:116px}.vasin-speech{width:190px}}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -334,7 +337,7 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 </div>
 <div id="siteSnow" aria-hidden="true"></div>
 <footer>
- <div class="vasin-wrap" id="vasinWrap"><button type="button" class="vasin-mascot" id="vasinMascot" aria-label="ИП Васин — нажми, чтобы разбудить" title="ИП Васин"><svg viewBox="0 0 220 150" role="img" aria-label="Мультяшный мужчина с телефоном и бутылкой"><g class="vasin-body"><path d="M25 111Q35 75 84 78L143 91Q175 102 181 130L42 140Q17 134 25 111Z" fill="#43543c" stroke="#142719" stroke-width="5"/><path d="M65 92Q105 80 144 105L137 143L48 141Z" fill="#e9ddc3" stroke="#5d503b" stroke-width="4"/><path d="M28 117Q5 91 19 76L47 91L58 126" fill="none" stroke="#253b2b" stroke-width="16" stroke-linecap="round"/><path d="M145 112Q167 90 184 104L194 130" fill="none" stroke="#253b2b" stroke-width="15" stroke-linecap="round"/><g class="vasin-head"><path d="M60 42Q62 4 111 8Q158 11 158 57Q155 91 117 100Q75 97 60 68Z" fill="#d99b69" stroke="#3b241b" stroke-width="5"/><path d="M58 45Q43 5 98 1Q145 -2 163 29L151 38Q119 23 89 37L67 56Z" fill="#302b28" stroke="#171715" stroke-width="5"/><ellipse cx="93" cy="57" rx="8" ry="5" fill="#fff"/><ellipse cx="129" cy="56" rx="8" ry="5" fill="#fff"/><circle cx="95" cy="58" r="3" fill="#171717"/><circle cx="130" cy="58" r="3" fill="#171717"/><path d="M105 64Q113 57 120 67Q119 78 109 78Z" fill="#b96c51"/><path d="M89 83Q112 99 137 80" fill="none" stroke="#4b2920" stroke-width="5" stroke-linecap="round"/><ellipse cx="142" cy="62" rx="15" ry="17" fill="none" stroke="#8752a0" stroke-width="7" opacity=".8"/><path d="M91 48L103 45M123 45L137 48" stroke="#38241d" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(5 8) rotate(-17 35 45)"><rect x="22" y="12" width="27" height="48" rx="6" fill="#1c2528" stroke="#d6c9a6" stroke-width="3"/><circle cx="29" cy="20" r="3" fill="#8da7a4"/><circle cx="41" cy="20" r="3" fill="#8da7a4"/></g><g transform="translate(166 79) rotate(12)"><rect x="0" y="15" width="25" height="48" rx="6" fill="#8b4b1f" stroke="#3b241b" stroke-width="4"/><rect x="5" y="4" width="15" height="15" rx="3" fill="#b87537" stroke="#3b241b" stroke-width="3"/><path d="M4 35H21" stroke="#d6a05a" stroke-width="3"/></g></g></svg></button><div class="vasin-label">ИП Васин</div><div class="vasin-speech" id="vasinSpeech">Э-э-э… я это… вы уже снимаете? Ик!</div></div>
+ <div class="vasin-wrap" id="vasinWrap"><button type="button" class="vasin-mascot" id="vasinMascot" aria-label="ИП Васин — нажми, чтобы разбудить" title="ИП Васин"><img class="vasin-pose vasin-idle" src="assets/vasin_idle.png" alt="ИП Васин спит"><img class="vasin-pose vasin-awake" src="assets/vasin_awake.png" alt="" aria-hidden="true"></button><div class="vasin-label">ИП Васин</div><div class="vasin-speech" id="vasinSpeech">Э-э-э… я это… вы уже снимаете? Ик!</div></div>
  <button type="button" class="footer-tree" id="footerTree" aria-label="Новогодняя пасхалка: нажми на ёлку" title="Тсс… попробуй нажать">🎄</button>
  <span>CDEK · GOLDEN WAY TO RECOGNITION ·</span>
  <span class="footer-year" aria-label="2027"><span>202</span><span class="footer-old-six">6</span><span class="footer-new-seven">7</span>
