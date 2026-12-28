@@ -731,10 +731,17 @@ $("ceremonyClose").onclick=closeCeremony;
 document.addEventListener("keydown",e=>{if(!$("ceremonyScreen").classList.contains("active"))return;if(e.key==="Escape"){closeCeremony();return}if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();ceremonyAdvance()}if(e.key==="ArrowLeft"){e.preventDefault();ceremonyBack()}});
 
 const vasinWrap=$("vasinWrap"),vasinSpeech=$("vasinSpeech");
-$("vasinMascot").addEventListener("click",()=>{
+const vasinAudio=new Audio("assets/vasin_voice.mpga");
+vasinAudio.preload="auto";
+vasinAudio.addEventListener("ended",()=>vasinWrap.classList.remove("is-talking"));
+vasinMascot.addEventListener("click",()=>{
  vasinWrap.classList.remove("is-talking");void vasinWrap.offsetWidth;vasinWrap.classList.add("is-talking");
  vasinSpeech.textContent="Здравия желаю, какая оплата?";
- window.clearTimeout(window.vasinTimer);window.vasinTimer=window.setTimeout(()=>vasinWrap.classList.remove("is-talking"),2800);
+ vasinAudio.pause();vasinAudio.currentTime=0;
+ window.clearTimeout(window.vasinTimer);
+ vasinAudio.play().catch(()=>{
+   window.vasinTimer=window.setTimeout(()=>vasinWrap.classList.remove("is-talking"),3200);
+ });
 });
 $("footerTree").addEventListener("click",playTreeEasterEgg);
 $("footerTree").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();playTreeEasterEgg()}});
