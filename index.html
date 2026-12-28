@@ -334,6 +334,7 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 </div>
 <div id="siteSnow" aria-hidden="true"></div>
 <footer>
+ <div class="vasin-wrap" id="vasinWrap"><button type="button" class="vasin-mascot" id="vasinMascot" aria-label="ИП Васин — нажми, чтобы разбудить" title="ИП Васин"><svg viewBox="0 0 220 150" role="img" aria-label="Мультяшный мужчина с телефоном и бутылкой"><g class="vasin-body"><path d="M25 111Q35 75 84 78L143 91Q175 102 181 130L42 140Q17 134 25 111Z" fill="#43543c" stroke="#142719" stroke-width="5"/><path d="M65 92Q105 80 144 105L137 143L48 141Z" fill="#e9ddc3" stroke="#5d503b" stroke-width="4"/><path d="M28 117Q5 91 19 76L47 91L58 126" fill="none" stroke="#253b2b" stroke-width="16" stroke-linecap="round"/><path d="M145 112Q167 90 184 104L194 130" fill="none" stroke="#253b2b" stroke-width="15" stroke-linecap="round"/><g class="vasin-head"><path d="M60 42Q62 4 111 8Q158 11 158 57Q155 91 117 100Q75 97 60 68Z" fill="#d99b69" stroke="#3b241b" stroke-width="5"/><path d="M58 45Q43 5 98 1Q145 -2 163 29L151 38Q119 23 89 37L67 56Z" fill="#302b28" stroke="#171715" stroke-width="5"/><ellipse cx="93" cy="57" rx="8" ry="5" fill="#fff"/><ellipse cx="129" cy="56" rx="8" ry="5" fill="#fff"/><circle cx="95" cy="58" r="3" fill="#171717"/><circle cx="130" cy="58" r="3" fill="#171717"/><path d="M105 64Q113 57 120 67Q119 78 109 78Z" fill="#b96c51"/><path d="M89 83Q112 99 137 80" fill="none" stroke="#4b2920" stroke-width="5" stroke-linecap="round"/><ellipse cx="142" cy="62" rx="15" ry="17" fill="none" stroke="#8752a0" stroke-width="7" opacity=".8"/><path d="M91 48L103 45M123 45L137 48" stroke="#38241d" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(5 8) rotate(-17 35 45)"><rect x="22" y="12" width="27" height="48" rx="6" fill="#1c2528" stroke="#d6c9a6" stroke-width="3"/><circle cx="29" cy="20" r="3" fill="#8da7a4"/><circle cx="41" cy="20" r="3" fill="#8da7a4"/></g><g transform="translate(166 79) rotate(12)"><rect x="0" y="15" width="25" height="48" rx="6" fill="#8b4b1f" stroke="#3b241b" stroke-width="4"/><rect x="5" y="4" width="15" height="15" rx="3" fill="#b87537" stroke="#3b241b" stroke-width="3"/><path d="M4 35H21" stroke="#d6a05a" stroke-width="3"/></g></g></svg></button><div class="vasin-label">ИП Васин</div><div class="vasin-speech" id="vasinSpeech">Э-э-э… я это… вы уже снимаете? Ик!</div></div>
  <button type="button" class="footer-tree" id="footerTree" aria-label="Новогодняя пасхалка: нажми на ёлку" title="Тсс… попробуй нажать">🎄</button>
  <span>CDEK · GOLDEN WAY TO RECOGNITION ·</span>
  <span class="footer-year" aria-label="2027"><span>202</span><span class="footer-old-six">6</span><span class="footer-new-seven">7</span>
@@ -438,7 +439,7 @@ special.setAttribute("aria-label","Секретная награда");
 special.innerHTML='<div class="secret-envelope-wrap" aria-hidden="true"><div class="secret-envelope"><div class="secret-envelope-flap"></div><div class="secret-envelope-band"></div><div class="secret-envelope-logo">CDEK</div><div class="secret-envelope-question">?</div><div class="secret-envelope-shine"></div></div></div><div class="eyebrow">✦ СЕКРЕТ ЦЕРЕМОНИИ ✦</div><h2>Секретная награда</h2>';
 host.appendChild(special);
 $("progress").textContent=Object.keys(choices).length+" из 9 выбрано";
-$("submitBtn").disabled=Object.keys(choices).length!==9;
+$("submitBtn").disabled=ballotLocked||Object.keys(choices).length!==9;
 }
 $("participantLogout").onclick=$("doneLogout").onclick=()=>{participantToken=null;currentParticipant=null;choices={};show("loginSection");message("loginNotice","Вы вышли из системы.")};
 $("submitBtn").onclick=async()=>{
@@ -446,6 +447,7 @@ $("submitBtn").onclick=async()=>{
  if(Object.values(choices).some(id=>catalog.participants.find(p=>p.id===id)?.name===currentParticipant)){message("ballotNotice","Нельзя голосовать за себя. Проверь выбор в номинациях.","error");renderBallot();return}
  if(!confirm("Консолидировать 9 голосов? После отправки изменить их нельзя."))return;
  $("submitBtn").disabled=true;
+ ballotLocked=true;document.querySelectorAll("#ballot .person").forEach(b=>b.disabled=true);
  const dispatchPanel=$("dispatchTrack").parentElement;
  dispatchPanel.classList.add("is-dispatching");
  await new Promise(resolve=>setTimeout(resolve,1050));
@@ -473,6 +475,8 @@ $("submitBtn").onclick=async()=>{
   $("submitSceneCaption").textContent="СДЭК ДОСТАВИЛ БЮЛЛЕТЕНЬ!";
   await new Promise(resolve=>setTimeout(resolve,1450));
   closeScene();
+  $("doneParticipantName").textContent=currentParticipant||"Участник";
+  $("doneLogout").classList.add("hidden");
   show("doneSection");
  }catch(e){
   scene.classList.remove("is-sending","is-success");
@@ -482,7 +486,7 @@ $("submitBtn").onclick=async()=>{
   $("submitSceneCaption").textContent="ОТПРАВКА НЕ ПОДТВЕРЖДЕНА";
   $("submitSceneClose").classList.remove("hidden");
   message("ballotNotice","Не удалось подтвердить отправку: "+e.message,"error");
-  $("submitBtn").disabled=false;
+  ballotLocked=false;renderBallot();$("submitBtn").disabled=Object.keys(choices).length!==9;
  }
 };
 $("submitSceneClose").onclick=()=>{$("submitScene").classList.add("hidden");$("submitScene").classList.remove("is-sending","is-success","is-error");$("submitScene").setAttribute("aria-hidden","true")};
