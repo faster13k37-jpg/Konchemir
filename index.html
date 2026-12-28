@@ -144,6 +144,25 @@ header{padding-top:26px;padding-bottom:26px}
 @media(max-width:520px){.submit-scene__stage{grid-template-columns:1fr 72px 1fr;gap:4px;min-height:145px;margin:18px auto 12px}.golden-envelope{width:88px;height:72px}.golden-envelope span{bottom:9px;right:10px;font-size:7px}.grinch-burglar{width:130px}.cdek-van{width:132px}.submit-scene__card{padding:22px 16px}}
 @media(prefers-reduced-motion:reduce){.submit-scene *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
+
+/* WINTER ATMOSPHERE */
+#siteSnow{position:fixed;inset:0;z-index:8000;pointer-events:none;overflow:hidden;opacity:.72}
+#siteSnow:before,#siteSnow:after{content:"";position:absolute;inset:-120% 0 0;background-image:radial-gradient(2px 2px at 30px 40px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 110px 150px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 210px 90px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 290px 220px,#fff 98%,transparent),radial-gradient(2px 2px at 370px 130px,#fff 98%,transparent);background-size:420px 300px;animation:snowFall 17s linear infinite}
+#siteSnow:after{opacity:.55;filter:blur(1px);background-size:310px 260px;animation-duration:25s;animation-delay:-11s}
+@keyframes snowFall{from{transform:translateY(-5%)}to{transform:translateY(45%)}}
+footer{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.footer-tree{display:inline-block;font-size:25px;transform-origin:50% 90%;animation:treeSway 3s ease-in-out infinite;filter:drop-shadow(0 0 7px #d9b45f55)}
+@keyframes treeSway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-3px)}}
+.footer-year{display:inline-flex;align-items:center;gap:3px;letter-spacing:.08em;font-weight:700;color:#e7c36d}
+.footer-old-six{position:relative;color:#c9b991;opacity:.85}
+.footer-old-six:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:#d45a4c;transform:rotate(-18deg)}
+.footer-new-seven{font-size:13px;color:#f8e6ae}
+.meme-hands{display:inline-flex;align-items:center;gap:2px;height:29px;margin-left:2px}
+.meme-hand{width:18px;height:25px;overflow:visible;transform-origin:50% 90%;animation:handBounce .72s ease-in-out infinite alternate}
+.meme-hand.right{animation-delay:-.36s}
+@keyframes handBounce{from{transform:translateY(5px) rotate(-13deg)}to{transform:translateY(-4px) rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){#siteSnow:before,#siteSnow:after,.footer-tree,.meme-hand{animation:none!important}}
+
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -235,7 +254,17 @@ header{padding-top:26px;padding-bottom:26px}
   <button class="btn secondary" id="ceremonyClose">Завершить показ</button>
  </div>
 </div>
-<footer>CDEK · GOLDEN WAY TO RECOGNITION · 2026</footer>
+<div id="siteSnow" aria-hidden="true"></div>
+<footer>
+ <span class="footer-tree" aria-hidden="true">🎄</span>
+ <span>CDEK · GOLDEN WAY TO RECOGNITION ·</span>
+ <span class="footer-year" aria-label="2027"><span>202</span><span class="footer-old-six">6</span><span class="footer-new-seven">7</span>
+  <span class="meme-hands" aria-hidden="true">
+   <svg class="meme-hand left" viewBox="0 0 24 32"><path d="M8 29c-2-2-3-5-3-8l-2-8c-.4-2 2-3 3-1l2 5V5c0-2 3-2 3 0v10-12c0-2 3-2 3 0v12-9c0-2 3-2 3 0v11l1-5c.4-2 3-1 3 1l-1 9c-.3 4-3 7-6 8z" fill="#f3d9b4" stroke="#9e704d" stroke-width="1.2" stroke-linejoin="round"/></svg>
+   <svg class="meme-hand right" viewBox="0 0 24 32"><path d="M8 29c-2-2-3-5-3-8l-2-8c-.4-2 2-3 3-1l2 5V5c0-2 3-2 3 0v10-12c0-2 3-2 3 0v12-9c0-2 3-2 3 0v11l1-5c.4-2 3-1 3 1l-1 9c-.3 4-3 7-6 8z" fill="#f3d9b4" stroke="#9e704d" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  </span>
+ </span>
+</footer>
 <script>
 const SUPABASE_URL="https://pdsbfjrrapjpwnkyjvwt.supabase.co";
 const SUPABASE_KEY="sb_publishable_Ixu_GBzX-YAskQnEJR83_g_POS51J3Y";
