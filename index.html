@@ -170,6 +170,14 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 .admin-login-popover{position:fixed!important;right:18px;bottom:52px;z-index:8501;width:min(330px,calc(100vw - 32px));padding:20px!important;border:1px solid #9a7c45!important;border-radius:14px;background:linear-gradient(145deg,#143b27,#07140d)!important;box-shadow:0 16px 48px #000b}
 .admin-login-popover .field{max-width:none}
 
+
+.secret-award-card{position:relative;overflow:hidden;text-align:center;border-color:rgba(207,174,94,.48);background:linear-gradient(135deg,rgba(13,47,31,.96),rgba(7,28,20,.96));padding:30px 22px}
+.secret-award-card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(207,174,94,.16);border-radius:12px;pointer-events:none}
+.secret-award-mark{width:54px;height:54px;margin:0 auto 15px;border:1px solid rgba(222,190,112,.72);border-radius:50%;display:grid;place-items:center;color:#e3c77d;font:30px Georgia,serif;box-shadow:0 0 28px rgba(211,174,91,.12)}
+.secret-award-card h2{color:#f2e4c3;margin:8px 0 9px}
+.secret-award-card .muted{max-width:520px;margin:0 auto;color:rgba(235,231,211,.72)}
+.secret-award-seal{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;color:#d4b66e;font-size:10px;letter-spacing:1.5px}
+.secret-award-seal span{font-size:12px;color:#f0d58b}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -359,9 +367,9 @@ people.appendChild(b);
 });
 host.appendChild(card);
 });
-const special=document.createElement("div");special.className="panel";
-special.innerHTML='<div class="eyebrow">ПОЧЁТНАЯ НАГРАДА · БЕЗ ГОЛОСОВАНИЯ</div><h2>Золотой тандем</h2><p class="muted">За мудрое руководство, поддержку команды и умение вести коллектив к результату. Два человека — одна сильная команда.</p><div class="people"></div>';
-["Тарас Модин","Серафима Калачева"].forEach(name=>{const person=document.createElement("div");person.className="person";const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[name]||"");img.alt="";const label=document.createElement("span");label.textContent=name;person.append(img,label);special.querySelector(".people").append(person)});
+const special=document.createElement("div");special.className="panel secret-award-card";
+special.setAttribute("aria-label","Секретная награда");
+special.innerHTML='<div class="secret-award-mark" aria-hidden="true">?</div><div class="eyebrow">ОСОБЫЙ СЕКРЕТ ЦЕРЕМОНИИ</div><h2>Секретная награда</h2><p class="muted">Некоторые награды раскрываются только на торжественной церемонии.</p><div class="secret-award-seal"><span>✦</span> ИМЯ И НАЗВАНИЕ ПОКА СЕКРЕТ <span>✦</span></div>';
 host.appendChild(special);
 $("progress").textContent=Object.keys(choices).length+" из 9 выбрано";
 $("submitBtn").disabled=Object.keys(choices).length!==9;
