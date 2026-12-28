@@ -118,9 +118,10 @@ header{padding-top:26px;padding-bottom:26px}
 .grinch-burglar{justify-self:center;width:min(100%,190px);transform-origin:60% 80%}
 .grinch-burglar svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 12px #0006)}
 .grinch-arm{transform-box:fill-box;transform-origin:8% 50%}
-.golden-envelope{justify-self:center;width:98px;height:76px;position:relative;display:grid;place-items:center;border:2px solid #e5c36e;border-radius:8px;background:linear-gradient(145deg,#f8e4a1,#c28c37);box-shadow:0 10px 26px #0006;color:#503813;z-index:2}
-.golden-envelope svg{width:78px;height:58px}
-.golden-envelope span{position:absolute;bottom:5px;font-size:7px;font-weight:900;letter-spacing:.12em}
+.golden-envelope{justify-self:center;width:148px;height:108px;position:relative;display:grid;place-items:center;background:transparent;border:0;border-radius:0;box-shadow:none;color:#fff;z-index:2;filter:drop-shadow(0 10px 16px #0008)}
+.golden-envelope svg{width:100%;height:100%;overflow:visible}
+.golden-envelope span{position:absolute;bottom:14px;right:19px;font-size:9px;font-weight:900;letter-spacing:.1em;color:#08733c;background:#fff4d8;border-radius:3px;padding:2px 5px}
+
 .cdek-van{justify-self:center;width:min(100%,190px)}
 .cdek-van svg{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 12px #0006)}
 .submit-scene__caption{color:#e7c76e;font-size:11px;font-weight:900;letter-spacing:.19em;text-transform:uppercase}
@@ -140,7 +141,7 @@ header{padding-top:26px;padding-bottom:26px}
 @keyframes envelopeDeliver{0%{transform:translateX(-12px) rotate(-12deg) scale(1)}45%{transform:translateX(44px) translateY(-34px) rotate(18deg) scale(.9)}100%{transform:translateX(115px) translateY(0) rotate(0) scale(.42);opacity:.12}}
 @keyframes vanReady{0%{transform:translateX(0)}35%{transform:translateX(7px)}100%{transform:translateX(0);filter:drop-shadow(0 0 18px #e8c76b88)}}
 @keyframes envelopeWarn{0%,100%{transform:translateX(0)}50%{transform:translateX(7px) rotate(7deg)}}
-@media(max-width:520px){.submit-scene__stage{grid-template-columns:1fr 72px 1fr;gap:4px;min-height:145px;margin:18px auto 12px}.golden-envelope{width:68px;height:58px}.golden-envelope svg{width:58px}.grinch-burglar{width:130px}.cdek-van{width:132px}.submit-scene__card{padding:22px 16px}}
+@media(max-width:520px){.submit-scene__stage{grid-template-columns:1fr 72px 1fr;gap:4px;min-height:145px;margin:18px auto 12px}.golden-envelope{width:88px;height:72px}.golden-envelope span{bottom:9px;right:10px;font-size:7px}.grinch-burglar{width:130px}.cdek-van{width:132px}.submit-scene__card{padding:22px 16px}}
 @media(prefers-reduced-motion:reduce){.submit-scene *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
 </style></head><body>
@@ -183,13 +184,22 @@ header{padding-top:26px;padding-bottom:26px}
     </svg>
    </div>
    <div class="golden-envelope" aria-hidden="true">
-    <svg viewBox="0 0 100 70" fill="none">
-     <rect x="4" y="8" width="92" height="54" rx="5" fill="#f8e6ad" stroke="#76501e" stroke-width="2"/>
-     <path d="m6 12 44 31 44-31" stroke="#b27a2b" stroke-width="3" fill="none"/>
-     <path d="m6 59 33-25m55 25L61 34" stroke="#b27a2b" stroke-width="2" fill="none"/>
-     <path d="m50 19 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#c49743"/>
+    <svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+      <linearGradient id="mailerGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20a653"/><stop offset="1" stop-color="#08713b"/></linearGradient>
+      <linearGradient id="mailerFlap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" /><stop offset="1" stop-color="#dce8df"/></linearGradient>
+     </defs>
+     <path d="M12 25 90 5l78 20v91H12z" fill="#064d2b" opacity=".5" transform="translate(0 5)"/>
+     <path d="M10 22 90 4l80 18v96H10z" fill="url(#mailerGreen)" stroke="#f0d17b" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M10 22 90 4l80 18-31 31H41z" fill="url(#mailerFlap)" stroke="#d7e1d9" stroke-width="2" stroke-linejoin="round"/>
+     <path d="M41 53h98v65H41z" fill="url(#mailerGreen)" stroke="#0a5d32" stroke-width="2"/>
+     <path d="M41 53 90 86l49-33" fill="none" stroke="#8bd49e" stroke-width="2" opacity=".8"/>
+     <path d="M53 68h74" stroke="#e23b32" stroke-width="5" stroke-linecap="round"/>
+     <text x="90" y="96" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="900" letter-spacing="-2">CDEK</text>
+     <path d="M19 30h18m106 0h18" stroke="#a9e7b9" stroke-width="2" opacity=".45"/>
+     <path d="M20 107h16m108 0h16" stroke="#a9e7b9" stroke-width="2" opacity=".45"/>
     </svg>
-    <span>9 ГОЛОСОВ</span>
+    <span>БЮЛЛЕТЕНЬ</span>
    </div>
    <div class="cdek-van" aria-hidden="true">
     <svg viewBox="0 0 210 130" xmlns="http://www.w3.org/2000/svg">
@@ -338,8 +348,8 @@ if(grinchPreviewMode){
  const previewButton=document.createElement("button");
  previewButton.type="button";
  previewButton.className="btn secondary";
- previewButton.textContent="Посмотреть анимацию Гринча · тест";
- previewButton.title="Тест без отправки и сохранения голосов";
+ previewButton.textContent="Посмотреть анимацию Гринча";
+ previewButton.title="Посмотреть новогоднюю анимацию";
  $("submitBtn").parentElement.insertBefore(previewButton,$("participantLogout"));
  previewButton.onclick=async()=>{
   if(! $("submitScene").classList.contains("hidden"))return;
@@ -349,15 +359,15 @@ if(grinchPreviewMode){
   scene.setAttribute("aria-hidden","false");
   $("submitSceneTitle").textContent="ГРИНЧ ОХОТИТСЯ ЗА ГОЛОСАМИ!";
   $("submitSceneMessage").textContent="Он заметил золотой бюллетень и пытается его утащить...";
-  $("submitSceneCaption").textContent="ДЕМОНСТРАЦИЯ · ОТПРАВКА НЕ ВЫПОЛНЯЕТСЯ";
+  $("submitSceneCaption").textContent="ГРИНЧ ПЫТАЕТСЯ ПОМЕШАТЬ ДОСТАВКЕ";
   $("submitSceneClose").classList.add("hidden");
   await new Promise(resolve=>setTimeout(resolve,1100));
   scene.classList.remove("is-sending");
   scene.classList.add("is-success");
   $("submitSceneTitle").textContent="НЕ ВЫШЛО, ГРИНЧ!";
-  $("submitSceneMessage").textContent="Это только просмотр анимации. Ни один голос не отправлен и не сохранён.";
-  $("submitSceneCaption").textContent="ТЕСТОВЫЙ РЕЖИМ · ГОЛОСА НЕ ОТПРАВЛЕНЫ";
-  $("submitSceneClose").textContent="Закрыть просмотр";
+  $("submitSceneMessage").textContent="Конверт с твоими голосами уже в пути на церемонию!";
+  $("submitSceneCaption").textContent="СДЭК ДОСТАВИЛ БЮЛЛЕТЕНЬ!";
+  $("submitSceneClose").textContent="Продолжить";
   $("submitSceneClose").classList.remove("hidden");
  };
 }
