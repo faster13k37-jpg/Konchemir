@@ -325,6 +325,36 @@ $("submitBtn").onclick=async()=>{
  }
 };
 $("submitSceneClose").onclick=()=>{$("submitScene").classList.add("hidden");$("submitScene").classList.remove("is-sending","is-success","is-error");$("submitScene").setAttribute("aria-hidden","true")};
+
+const grinchPreviewMode=new URLSearchParams(window.location.search).get("grinchPreview")==="1";
+if(grinchPreviewMode){
+ const previewButton=document.createElement("button");
+ previewButton.type="button";
+ previewButton.className="btn secondary";
+ previewButton.textContent="Посмотреть анимацию Гринча · тест";
+ previewButton.title="Тест без отправки и сохранения голосов";
+ $("submitBtn").parentElement.insertBefore(previewButton,$("participantLogout"));
+ previewButton.onclick=async()=>{
+  if(! $("submitScene").classList.contains("hidden"))return;
+  const scene=$("submitScene");
+  scene.classList.remove("hidden","is-success","is-error");
+  scene.classList.add("is-sending");
+  scene.setAttribute("aria-hidden","false");
+  $("submitSceneTitle").textContent="ГРИНЧ ОХОТИТСЯ ЗА ГОЛОСАМИ!";
+  $("submitSceneMessage").textContent="Он заметил золотой бюллетень и пытается его утащить...";
+  $("submitSceneCaption").textContent="ДЕМОНСТРАЦИЯ · ОТПРАВКА НЕ ВЫПОЛНЯЕТСЯ";
+  $("submitSceneClose").classList.add("hidden");
+  await new Promise(resolve=>setTimeout(resolve,1100));
+  scene.classList.remove("is-sending");
+  scene.classList.add("is-success");
+  $("submitSceneTitle").textContent="НЕ ВЫШЛО, ГРИНЧ!";
+  $("submitSceneMessage").textContent="Это только просмотр анимации. Ни один голос не отправлен и не сохранён.";
+  $("submitSceneCaption").textContent="ТЕСТОВЫЙ РЕЖИМ · ГОЛОСА НЕ ОТПРАВЛЕНЫ";
+  $("submitSceneClose").textContent="Закрыть просмотр";
+  $("submitSceneClose").classList.remove("hidden");
+ };
+}
+
 $("adminLoginBtn").onclick=async()=>{const password=$("adminPassword").value;if(!password){message("loginNotice","Введи пароль администратора.","error");return}$("adminLoginBtn").disabled=true;try{const r=await rpc("admin_login",{p_password:password});adminToken=r.token;$("adminPassword").value="";await refreshAdmin();show("adminSection")}catch(e){message("loginNotice",e.message,"error")}finally{$("adminLoginBtn").disabled=false}};
 async function refreshAdmin(){try{adminData=await rpc("admin_dashboard",{p_token:adminToken});$("votedCount").textContent=adminData.participants_voted;$("totalVotes").textContent=adminData.votes_total;$("leftCount").textContent=adminData.participants_total-adminData.participants_voted;$("voterList").innerHTML=adminData.voters.length?adminData.voters.map(n=>'<div style="padding:7px 0;border-bottom:1px solid #294633">'+n+'</div>').join(""):'<span class="muted">Пока никто не проголосовал.</span>';renderAdminAwards();message("adminNotice","Данные обновлены.","success")}catch(e){message("adminNotice",e.message,"error")}}
 function renderAdminAwards(){
