@@ -171,13 +171,28 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 .admin-login-popover .field{max-width:none}
 
 
-.secret-award-card{position:relative;overflow:hidden;text-align:center;border-color:rgba(207,174,94,.48);background:linear-gradient(135deg,rgba(13,47,31,.96),rgba(7,28,20,.96));padding:30px 22px}
-.secret-award-card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(207,174,94,.16);border-radius:12px;pointer-events:none}
-.secret-award-mark{width:54px;height:54px;margin:0 auto 15px;border:1px solid rgba(222,190,112,.72);border-radius:50%;display:grid;place-items:center;color:#e3c77d;font:30px Georgia,serif;box-shadow:0 0 28px rgba(211,174,91,.12)}
-.secret-award-card h2{color:#f2e4c3;margin:8px 0 9px}
-.secret-award-card .muted{max-width:520px;margin:0 auto;color:rgba(235,231,211,.72)}
-.secret-award-seal{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;color:#d4b66e;font-size:10px;letter-spacing:1.5px}
-.secret-award-seal span{font-size:12px;color:#f0d58b}
+
+.secret-award-card{position:relative;overflow:hidden;text-align:center;border:1px solid rgba(195,160,79,.36);background:linear-gradient(145deg,rgba(12,48,31,.97),rgba(5,27,19,.98));padding:27px 22px;transition:border-color .45s ease,box-shadow .45s ease,background .45s ease,transform .45s ease;cursor:default}
+.secret-award-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(207,174,94,.12);border-radius:12px;pointer-events:none;transition:border-color .45s ease,box-shadow .45s ease}
+.secret-award-card:hover{border-color:#e4c46d;background:linear-gradient(145deg,rgba(25,65,39,.99),rgba(9,39,26,.99));box-shadow:0 0 0 1px rgba(235,199,105,.24),0 0 28px rgba(224,183,75,.3),inset 0 0 32px rgba(221,180,76,.08);transform:translateY(-2px)}
+.secret-award-card:hover:before{border-color:rgba(235,199,105,.48);box-shadow:inset 0 0 22px rgba(220,179,73,.08)}
+.secret-envelope-wrap{height:94px;display:flex;align-items:center;justify-content:center;margin:0 auto 13px;perspective:500px}
+.secret-envelope{position:relative;width:116px;height:76px;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#16834d 0%,#08713f 54%,#064b30 100%);border:1px solid rgba(239,211,137,.8);box-shadow:0 7px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease,filter .5s ease}
+.secret-envelope:before,.secret-envelope:after{content:"";position:absolute;bottom:-1px;width:72px;height:58px;border-top:1px solid rgba(236,209,139,.55);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(0,0,0,.06));z-index:2}
+.secret-envelope:before{left:-8px;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.secret-envelope:after{right:-8px;clip-path:polygon(0 0,100% 100%,0 100%)}
+.secret-envelope-flap{position:absolute;left:0;right:0;top:0;height:43px;background:linear-gradient(145deg,#f5e7bf,#d6bd7a 65%,#b8954d);clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.secret-envelope-band{position:absolute;left:0;right:0;top:48px;height:5px;background:#d83c36;z-index:4;box-shadow:0 1px 0 rgba(255,255,255,.3)}
+.secret-envelope-logo{position:absolute;left:8px;bottom:8px;color:#fff;font:900 10px Arial,sans-serif;letter-spacing:1px;z-index:5;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.secret-envelope-question{position:absolute;right:13px;bottom:3px;color:#f5dfa1;font:italic 29px Georgia,serif;z-index:5;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+.secret-envelope-shine{position:absolute;inset:-70% -30%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.04) 47%,rgba(255,239,185,.65) 50%,rgba(255,255,255,.05) 54%,transparent 60%);transform:translateX(-90%) rotate(8deg);z-index:6;pointer-events:none;transition:transform .8s ease}
+.secret-award-card:hover .secret-envelope{transform:translateY(-5px) rotate(0) scale(1.09);box-shadow:0 0 12px rgba(247,211,112,.65),0 0 34px rgba(224,181,70,.5),inset 0 0 12px rgba(255,255,255,.18);filter:brightness(1.16)}
+.secret-award-card:hover .secret-envelope-shine{transform:translateX(90%) rotate(8deg)}
+.secret-award-card .eyebrow{color:#d8bd78;transition:color .4s ease,text-shadow .4s ease}
+.secret-award-card h2{color:#f2e4c3;margin:8px 0 0;transition:color .4s ease,text-shadow .4s ease}
+.secret-award-card:hover .eyebrow,.secret-award-card:hover h2{color:#ffe7a1;text-shadow:0 0 14px rgba(245,207,112,.45)}
+@media(hover:none){.secret-award-card:active{border-color:#e4c46d;box-shadow:0 0 24px rgba(224,183,75,.28)}}
+@media(prefers-reduced-motion:reduce){.secret-award-card,.secret-envelope,.secret-envelope-shine,.secret-award-card:before{transition:none}}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -369,7 +384,7 @@ host.appendChild(card);
 });
 const special=document.createElement("div");special.className="panel secret-award-card";
 special.setAttribute("aria-label","Секретная награда");
-special.innerHTML='<div class="secret-award-mark" aria-hidden="true">?</div><div class="eyebrow">ОСОБЫЙ СЕКРЕТ ЦЕРЕМОНИИ</div><h2>Секретная награда</h2><p class="muted">Некоторые награды раскрываются только на торжественной церемонии.</p><div class="secret-award-seal"><span>✦</span> ИМЯ И НАЗВАНИЕ ПОКА СЕКРЕТ <span>✦</span></div>';
+special.innerHTML='<div class="secret-envelope-wrap" aria-hidden="true"><div class="secret-envelope"><div class="secret-envelope-flap"></div><div class="secret-envelope-band"></div><div class="secret-envelope-logo">CDEK</div><div class="secret-envelope-question">?</div><div class="secret-envelope-shine"></div></div></div><div class="eyebrow">✦ СЕКРЕТ ЦЕРЕМОНИИ ✦</div><h2>Секретная награда</h2>';
 host.appendChild(special);
 $("progress").textContent=Object.keys(choices).length+" из 9 выбрано";
 $("submitBtn").disabled=Object.keys(choices).length!==9;
