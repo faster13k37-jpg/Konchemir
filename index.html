@@ -229,35 +229,42 @@ const photoFiles={"Серафима Калачева":"Серафима Кала
 const $=id=>document.getElementById(id);
 const previewParticipants=["Серафима Калачева","Тарас Модин","Юлия Кассина","Татьяна Ключкина","Ольга Осипова","Валерия Смирнова","София Шевцова","Наталья Карева","Людмила Диденко","Людмила Лизунова","Анна Павленко","Эльвина Галимуллина","Юрий Кумашов","Евгения Шестакова","Екатерина Солдатова","Дмитрий Соснов"].map((name,i)=>({id:String(i+1),name}));
 let catalog={participants:previewParticipants,categories:[]}, choices={}, participantToken=null, adminToken=null, currentParticipant=null, adminData=null;
-async function rpc(name,args={}){const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:await res.text()}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}
+async function rpc(name,args={},timeoutMs=12000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);try{const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:"Сервер вернул некорректный ответ."}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}catch(e){if(e.name==="AbortError")throw new Error("Сервер не ответил за 12 секунд. Проверьте соединение и повторите попытку.");throw e}finally{clearTimeout(timer)}}
 function message(id,text,kind=""){const el=$(id);el.textContent=text;el.className="notice "+kind}
 function show(id){["loginSection","ballotSection","doneSection","adminSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+let catalogLoading=false,catalogLoadedAt=0;
 async function loadCatalog(){
+ if(catalogLoading)return false;
+ catalogLoading=true;
+ const notice=$("loginNotice");
  let lastError=null;
- for(let attempt=1;attempt<=3;attempt++){
-  try{
-   const fresh=await rpc("public_catalog");
-   if(!fresh||!Array.isArray(fresh.participants)||!Array.isArray(fresh.categories)||!fresh.categories.length)throw new Error("Сервер не вернул список номинаций.");
-   catalog=fresh;
-   $("personName").innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+p.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+p.name+'</option>').join("");
-   message("loginNotice","Список участников и номинаций загружен.","success");
-   return true;
-  }catch(e){
-   lastError=e;
-   if(attempt<3){
-    message("loginNotice","Подключаемся к каталогу… попытка "+(attempt+1)+" из 3.");
-    await new Promise(resolve=>setTimeout(resolve,700*attempt));
+ try{
+  for(let attempt=1;attempt<=5;attempt++){
+   try{
+    if(!navigator.onLine)throw new Error("Нет подключения к интернету.");
+    const fresh=await rpc("public_catalog",{},12000);
+    if(!fresh||!Array.isArray(fresh.participants)||!fresh.participants.length||!Array.isArray(fresh.categories)||!fresh.categories.length)throw new Error("Сервер не вернул полный список участников и номинаций.");
+    catalog=fresh;catalogLoadedAt=Date.now();
+    $("personName").innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+p.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+p.name+'</option>').join("");
+    message("loginNotice","Список участников и номинаций загружен.","success");
+    return true;
+   }catch(e){
+    lastError=e;
+    if(attempt<5){
+     message("loginNotice","Подключаемся к каталогу… попытка "+(attempt+1)+" из 5.");
+     await new Promise(resolve=>setTimeout(resolve,Math.min(1000*Math.pow(2,attempt-1),8000)));
+    }
    }
   }
- }
- catalog={participants:previewParticipants,categories:[]};
- message("loginNotice","Не удалось загрузить номинации: "+(lastError?.message||"ошибка соединения")+". Проверьте подключение к интернету и попробуйте повторить загрузку.","error");
- const retry=document.createElement("button");
- retry.type="button";retry.className="btn secondary";retry.style.marginTop="10px";
- retry.textContent="Повторить загрузку";
- retry.onclick=()=>loadCatalog();
- $("loginNotice").appendChild(retry);
- return false;
+  catalog={participants:[],categories:[]};
+  message("loginNotice","Не удалось загрузить список с сервера: "+(lastError?.message||"ошибка соединения")+". Проверьте интернет или нажмите «Повторить загрузку».","error");
+  const retry=document.createElement("button");
+  retry.type="button";retry.className="btn secondary";retry.style.marginTop="10px";
+  retry.textContent="Повторить загрузку";
+  retry.onclick=()=>loadCatalog();
+  notice.appendChild(retry);
+  return false;
+ }finally{catalogLoading=false}
 }
 $("participantMode").onclick=()=>{$("participantLogin").classList.remove("hidden");$("adminLogin").classList.add("hidden");message("loginNotice","")};
 $("adminMode").onclick=()=>{$("adminLogin").classList.remove("hidden");$("participantLogin").classList.add("hidden");message("loginNotice","")};
@@ -527,4 +534,6 @@ $("ceremonyClose").onclick=closeCeremony;
 document.addEventListener("keydown",e=>{if(!$("ceremonyScreen").classList.contains("active"))return;if(e.key==="Escape"){closeCeremony();return}if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();ceremonyAdvance()}if(e.key==="ArrowLeft"){e.preventDefault();ceremonyBack()}});
 
 loadCatalog();
+window.addEventListener("online",()=>{if(!catalogLoadedAt)loadCatalog()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!catalogLoadedAt)loadCatalog()});
 </script></body></html>
