@@ -193,6 +193,19 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 .secret-award-card:hover .eyebrow,.secret-award-card:hover h2{color:#ffe7a1;text-shadow:0 0 14px rgba(245,207,112,.45)}
 @media(hover:none){.secret-award-card:active{border-color:#e4c46d;box-shadow:0 0 24px rgba(224,183,75,.28)}}
 @media(prefers-reduced-motion:reduce){.secret-award-card,.secret-envelope,.secret-envelope-shine,.secret-award-card:before{transition:none}}
+
+/* Selected nominee: CDEK green + festive gold highlight */
+.person{position:relative;overflow:hidden;isolation:isolate;transition:border-color .28s ease,background .28s ease,box-shadow .28s ease,transform .28s ease}
+.person:focus-visible{outline:2px solid #f0d47d;outline-offset:3px}
+.person:hover{border-color:rgba(222,190,112,.78);box-shadow:0 0 0 1px rgba(222,190,112,.12),0 5px 16px rgba(0,0,0,.2);transform:translateY(-1px)}
+.person.sel{border:1.5px solid #f0cf70!important;background:radial-gradient(ellipse at 50% 0%,rgba(218,180,83,.24),transparent 72%),linear-gradient(135deg,#1d5032,#103522 72%,#0b291b)!important;box-shadow:0 0 0 1px rgba(242,207,112,.28),0 0 19px rgba(226,185,78,.32),inset 0 0 22px rgba(224,187,94,.1);transform:translateY(-2px)}
+.person.sel:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(112deg,transparent 25%,rgba(255,244,198,.04) 42%,rgba(255,224,145,.19) 50%,rgba(255,244,198,.04) 58%,transparent 75%);background-size:230% 100%;animation:nomineeGoldSweep 3.2s ease-in-out infinite}
+.person.sel:after{content:"✦";position:absolute;right:9px;top:8px;z-index:3;width:23px;height:23px;display:grid;place-items:center;border:1px solid rgba(244,214,133,.88);border-radius:50%;background:linear-gradient(145deg,#e8cc7c,#a98239);color:#163b25;font:14px Georgia,serif;box-shadow:0 0 12px rgba(239,201,105,.62),0 0 22px rgba(239,201,105,.2)}
+.person.sel img,.person.sel span{position:relative;z-index:1}
+.person.sel span{color:#ffe8a6;text-shadow:0 0 10px rgba(244,207,115,.3);font-weight:700}
+@keyframes nomineeGoldSweep{0%,20%{background-position:120% 0}75%,100%{background-position:-120% 0}}
+@media(hover:none){.person:active{transform:scale(.985)}}
+@media(prefers-reduced-motion:reduce){.person,.person.sel:before{transition:none;animation:none}}
 </style></head><body>
 <header><div class="brand"><div class="seal">✦</div>ЗОЛОТАЯ НАКЛАДНАЯ</div><div class="tag">CDEK · 2026</div></header>
 <main>
@@ -377,7 +390,7 @@ const card=document.createElement("div");card.className="panel";
 card.innerHTML='<div class="eyebrow">НОМИНАЦИЯ '+String(i+1).padStart(2,"0")+' / 09</div><h2>'+c.name+'</h2><p class="muted">'+(c.description||"")+'</p><div class="people"></div>';
 const people=card.querySelector(".people");
 catalog.participants.forEach(p=>{
-const b=document.createElement("button");b.type="button";b.className="person"+(choices[c.id]===p.id?" sel":"");
+const b=document.createElement("button");b.type="button";const isSelected=choices[c.id]===p.id;b.className="person"+(isSelected?" sel":"");b.setAttribute("aria-pressed",String(isSelected));
 const img=document.createElement("img");img.src=PHOTO_BASE+encodeURIComponent(photoFiles[p.name]||"");img.alt="";img.loading="lazy";img.onerror=()=>{img.style.display="none"};
 const label=document.createElement("span");label.textContent=p.name;b.append(img,label);
 b.onclick=()=>{choices[c.id]=p.id;renderBallot()};
