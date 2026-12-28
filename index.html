@@ -281,7 +281,21 @@ const photoFiles={"Серафима Калачева":"Серафима Кала
 const $=id=>document.getElementById(id);
 const previewParticipants=["Серафима Калачева","Тарас Модин","Юлия Кассина","Татьяна Ключкина","Ольга Осипова","Валерия Смирнова","София Шевцова","Наталья Карева","Людмила Диденко","Людмила Лизунова","Анна Павленко","Эльвина Галимуллина","Юрий Кумашов","Евгения Шестакова","Екатерина Солдатова","Дмитрий Соснов"].map((name,i)=>({id:String(i+1),name}));
 let catalog={participants:[],categories:[]}, choices={}, participantToken=null, adminToken=null, currentParticipant=null, adminData=null;
-async function rpc(name,args={},timeoutMs=20000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);try{const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:"Сервер вернул некорректный ответ."}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}catch(e){if(e.name==="AbortError")throw new Error("Сервер не ответил за 20 секунд. Проверьте соединение и повторите попытку.");throw e}finally{clearTimeout(timer)}}
+async function rpc(name,args={},timeoutMs=20000){
+ if(!navigator.onLine)throw new Error("Нет подключения к интернету.");
+ if(typeof AbortController==="undefined")throw new Error("Браузер устарел. Откройте сайт в актуальной версии Chrome или Яндекс Браузера.");
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",cache:"no-store",mode:"cors",credentials:"omit",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});
+  let data;try{data=await res.json()}catch{data={message:"Сервер вернул пустой или некорректный JSON-ответ."}}
+  if(!res.ok){const err=new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");err.status=res.status;err.code=data.code||"";throw err}
+  return data;
+ }catch(e){
+  if(e.name==="AbortError")throw new Error("Сервер не ответил за 20 секунд. Проверьте соединение и повторите попытку.");
+  if(e instanceof TypeError)throw new Error("Браузер не смог связаться с Supabase. Возможны блокировка запроса, DNS, VPN, антивирус или CORS. Подробности: "+e.message);
+  throw e;
+ }finally{clearTimeout(timer)}
+}
 function message(id,text,kind=""){const el=$(id);el.textContent=text;el.className="notice "+kind}
 function show(id){["loginSection","ballotSection","doneSection","adminSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 let catalogLoading=false,catalogLoadedAt=0;
@@ -299,6 +313,7 @@ async function loadCatalog(){
     const fresh=await rpc("public_catalog",{},20000);
     if(!fresh||!Array.isArray(fresh.participants)||fresh.participants.length!==16||!Array.isArray(fresh.categories)||fresh.categories.length!==9)throw new Error("Сервер ответил, но каталог неполный: ожидалось 16 участников и 9 номинаций.");
     if(fresh.participants.some(p=>!p||!p.id||!p.name)||fresh.categories.some(c=>!c||!c.id||!c.name))throw new Error("В каталоге есть записи без обязательных полей.");
+    if(new Set(fresh.participants.map(p=>p.id)).size!==16||new Set(fresh.categories.map(c=>c.id)).size!==9)throw new Error("В каталоге обнаружены повторяющиеся идентификаторы.");
     catalog=fresh;catalogLoadedAt=Date.now();
     select.innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+String(p.name).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")+'">'+String(p.name).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</option>').join("");
     select.disabled=false;login.disabled=false;
@@ -306,6 +321,7 @@ async function loadCatalog(){
     return true;
    }catch(e){
     lastError=e;
+    if([400,401,403,404].includes(e.status)||e.code==="PGRST202")break;
     if(attempt<6){
      message("loginNotice","Связываемся с сервером номинаций… ("+attempt+"/6)");
      await new Promise(resolve=>setTimeout(resolve,Math.min(1200*Math.pow(1.7,attempt-1),10000)));
@@ -326,8 +342,9 @@ async function loadCatalog(){
 }
 $("participantMode").onclick=()=>{$("participantLogin").classList.remove("hidden");$("adminLogin").classList.add("hidden");if(!catalogLoadedAt)loadCatalog()};
 $("adminMode").onclick=()=>{$("adminLogin").classList.toggle("hidden");message("loginNotice","");if(!$("adminLogin").classList.contains("hidden"))$("adminPassword").focus()};
-$("loginBtn").onclick=async()=>{const name=$("personName").value;if(!name){message("loginNotice","Сначала выбери своё имя.","error");return}if(!catalog.categories?.length){message("loginNotice","Список номинаций не загружен. Обнови страницу или проверь обновление базы данных.","error");return}$("loginBtn").disabled=true;try{const r=await rpc("participant_login_by_name",{p_name:name});participantToken=r.token;currentParticipant=r.name;choices={};if(r.has_voted){show("doneSection")}else{$("welcome").textContent="Здравствуйте, "+r.name+"!";renderBallot();show("ballotSection")}}catch(e){message("loginNotice",e.message,"error")}finally{$("loginBtn").disabled=false}};
+$("loginBtn").onclick=async()=>{const name=$("personName").value;if(!name){message("loginNotice","Сначала выбери своё имя.","error");return}if(!catalog.categories?.length){message("loginNotice","Список номинаций не загружен. Обнови страницу или проверь обновление базы данных.","error");return}$("loginBtn").disabled=true;try{const r=await rpc("participant_login_by_name",{p_name:name});participantToken=r.token;currentParticipant=r.name;choices={};if(r.has_voted){show("doneSection")}else{$("welcome").textContent="Здравствуйте, "+r.name+"!";renderBallot();show("ballotSection")}}catch(e){message("loginNotice",e.message,"error")}finally{$("loginBtn").disabled=!catalog.categories?.length}};
 function renderBallot(){
+if(!catalog.categories?.length||!catalog.participants?.length){message("ballotNotice","Каталог недоступен. Вернитесь ко входу и повторите загрузку.","error");show("loginSection");return}
 const host=$("ballot");host.innerHTML="";
 catalog.categories.forEach((c,i)=>{
 const card=document.createElement("div");card.className="panel";
@@ -420,8 +437,19 @@ if(grinchPreviewMode){
  };
 }
 
-$("adminLoginBtn").onclick=async()=>{const password=$("adminPassword").value;if(!password){message("loginNotice","Введи пароль администратора.","error");return}$("adminLoginBtn").disabled=true;try{const r=await rpc("admin_login",{p_password:password});adminToken=r.token;$("adminPassword").value="";await refreshAdmin();show("adminSection")}catch(e){message("loginNotice",e.message,"error")}finally{$("adminLoginBtn").disabled=false}};
-async function refreshAdmin(){try{adminData=await rpc("admin_dashboard",{p_token:adminToken});$("votedCount").textContent=adminData.participants_voted;$("totalVotes").textContent=adminData.votes_total;$("leftCount").textContent=adminData.participants_total-adminData.participants_voted;$("voterList").innerHTML=adminData.voters.length?adminData.voters.map(n=>'<div style="padding:7px 0;border-bottom:1px solid #294633">'+n+'</div>').join(""):'<span class="muted">Пока никто не проголосовал.</span>';renderAdminAwards();message("adminNotice","Данные обновлены.","success")}catch(e){message("adminNotice",e.message,"error")}}
+$("adminLoginBtn").onclick=async()=>{const password=$("adminPassword").value;if(!password){message("loginNotice","Введи пароль администратора.","error");return}$("adminLoginBtn").disabled=true;try{const r=await rpc("admin_login",{p_password:password});if(!r||typeof r.token!=="string"||!r.token)throw new Error("Сервер не вернул токен организатора.");adminToken=r.token;$("adminPassword").value="";if(await refreshAdmin())show("adminSection");else adminToken=null}catch(e){message("loginNotice",e.message,"error")}finally{$("adminLoginBtn").disabled=false}};
+async function refreshAdmin(){
+ try{
+  const data=await rpc("admin_dashboard",{p_token:adminToken});
+  if(!data||!Array.isArray(data.voters)||!Array.isArray(data.results)||!Array.isArray(data.revealed)||![data.participants_voted,data.votes_total,data.participants_total].every(Number.isFinite))throw new Error("Панель получила неполный ответ от базы данных.");
+  adminData=data;
+  $("votedCount").textContent=adminData.participants_voted;
+  $("totalVotes").textContent=adminData.votes_total;
+  $("leftCount").textContent=adminData.participants_total-adminData.participants_voted;
+  $("voterList").innerHTML=adminData.voters.length?adminData.voters.map(n=>'<div style="padding:7px 0;border-bottom:1px solid #294633">'+String(n).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</div>').join(""):'<span class="muted">Пока никто не проголосовал.</span>';
+  renderAdminAwards();message("adminNotice","Данные обновлены.","success");return true;
+ }catch(e){message("adminNotice",e.message,"error");return false}
+}
 function renderAdminAwards(){
 const revealed=new Set(adminData.revealed||[]);
 $("adminAwards").innerHTML="";
