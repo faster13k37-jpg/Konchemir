@@ -153,6 +153,13 @@ header{padding-top:26px;padding-bottom:26px}
 footer{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .footer-tree{display:inline-block;font-size:25px;transform-origin:50% 90%;animation:treeSway 3s ease-in-out infinite;filter:drop-shadow(0 0 7px #d9b45f55)}
 @keyframes treeSway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-3px)}}
+
+.footer-tree{appearance:none;border:0;background:transparent;padding:0 2px;cursor:pointer;line-height:1;font-size:25px;display:inline-block;transform-origin:50% 90%;animation:treeSway 3s ease-in-out infinite;filter:drop-shadow(0 0 7px #d9b45f55);transition:filter .25s ease,scale .25s ease}
+.footer-tree:hover,.footer-tree:focus-visible{filter:drop-shadow(0 0 7px #f7df91) drop-shadow(0 0 17px #e7c36d) drop-shadow(0 0 28px #e7c36d99);scale:1.18;outline:none}
+.footer-tree:active{scale:.94}
+.footer-tree.is-hoho{animation:treeSway .32s ease-in-out 4,treeGlow .8s ease-in-out 2}
+@keyframes treeGlow{0%,100%{filter:drop-shadow(0 0 7px #d9b45f55)}50%{filter:drop-shadow(0 0 12px #fff0ae) drop-shadow(0 0 28px #f2c95f)}}
+
 .footer-year{display:inline-flex;align-items:center;gap:3px;letter-spacing:.08em;font-weight:700;color:#e7c36d}
 .footer-old-six{position:relative;color:#c9b991;opacity:.85}
 .footer-old-six:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:#d45a4c;transform:rotate(-18deg)}
@@ -299,7 +306,7 @@ footer{position:relative;display:flex;justify-content:center;align-items:center;
 </div>
 <div id="siteSnow" aria-hidden="true"></div>
 <footer>
- <span class="footer-tree" aria-hidden="true">🎄</span>
+ <button type="button" class="footer-tree" id="footerTree" aria-label="Новогодняя пасхалка: нажми на ёлку" title="Тсс… попробуй нажать">🎄</button>
  <span>CDEK · GOLDEN WAY TO RECOGNITION ·</span>
  <span class="footer-year" aria-label="2027"><span>202</span><span class="footer-old-six">6</span><span class="footer-new-seven">7</span>
   <span class="meme-hands" aria-hidden="true">
@@ -540,6 +547,31 @@ const ceremonyDescriptions={
 "Служба спасения 24/7":"Когда все уже мысленно написали «ну всё», этот человек приходит и каким-то образом всё решает."
 };
 let ceremonyAudio=null, ceremonySoundOn=true;
+function playTreeEasterEgg(){
+ const tree=$("footerTree");if(!tree)return;
+ tree.classList.remove("is-hoho");void tree.offsetWidth;tree.classList.add("is-hoho");
+ if("speechSynthesis" in window){
+  try{
+   window.speechSynthesis.cancel();
+   const line=new SpeechSynthesisUtterance("Хо-хо-хо! С Новым годом!");
+   line.lang="ru-RU";line.rate=.82;line.pitch=.72;line.volume=1;
+   window.speechSynthesis.speak(line);
+   return;
+  }catch(e){}
+ }
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{
+  const ctx=new AC();if(ctx.state==="suspended")ctx.resume();
+  [0,.38,.76].forEach((delay,i)=>{
+   const t=ctx.currentTime+delay,osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+   osc.type="triangle";osc.frequency.setValueAtTime(115-i*7,t);osc.frequency.exponentialRampToValueAtTime(82-i*5,t+.2);
+   filter.type="lowpass";filter.frequency.value=520;
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.13,t+.035);gain.gain.exponentialRampToValueAtTime(.0001,t+.27);
+   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.29);
+  });
+  setTimeout(()=>ctx.close().catch(()=>{}),1600);
+ }catch(e){}
+}
 function initCeremonyAudio(){if(!ceremonySoundOn)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!ceremonyAudio)ceremonyAudio=new AC();if(ceremonyAudio.state==="suspended")ceremonyAudio.resume().catch(()=>{});return ceremonyAudio}
 function ceremonyTone(freq,start,duration,volume,type="sine"){const ctx=initCeremonyAudio();if(!ctx)return;const t=ctx.currentTime+Math.max(0,start),osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type=type;osc.frequency.setValueAtTime(freq,t);filter.type="lowpass";filter.frequency.setValueAtTime(2600,t);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.07);gain.gain.setValueAtTime(volume*.8,t+Math.min(.18,duration*.35));gain.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+duration+.04)}
 function playCeremonyCue(kind){if(!ceremonySoundOn)return;const cues={test:[[523,0,.55,.16],[659,.18,.65,.15],[784,.38,.9,.16]],open:[[392,0,.5,.12],[523,.16,.65,.14],[659,.34,.85,.16]],nomination:[[440,0,.45,.11],[587,.16,.7,.13]],suspense:[[196,0,1,.16,"triangle"],[293,.3,.9,.13],[392,.58,.75,.11]],winner:[[523,0,.85,.18],[659,.15,.95,.17],[784,.32,1.05,.18],[1047,.55,1.35,.16]],final:[[392,0,.9,.14],[523,.22,1,.16],[659,.45,1.15,.17],[784,.72,1.5,.16]]};(cues[kind]||[]).forEach(x=>ceremonyTone(...x))}
@@ -658,6 +690,8 @@ $("ceremonyBack").onclick=ceremonyBack;
 $("ceremonyClose").onclick=closeCeremony;
 document.addEventListener("keydown",e=>{if(!$("ceremonyScreen").classList.contains("active"))return;if(e.key==="Escape"){closeCeremony();return}if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();ceremonyAdvance()}if(e.key==="ArrowLeft"){e.preventDefault();ceremonyBack()}});
 
+$("footerTree").addEventListener("click",playTreeEasterEgg);
+$("footerTree").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();playTreeEasterEgg()}});
 loadCatalog();
 window.addEventListener("online",()=>{if(!catalogLoadedAt)loadCatalog()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!catalogLoadedAt)loadCatalog()});
