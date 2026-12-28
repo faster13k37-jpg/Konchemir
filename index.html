@@ -328,13 +328,15 @@ async function loadCatalog(){
  const notice=$("loginNotice"),select=$("personName"),login=$("loginBtn");
  let lastError=null;
  login.disabled=true;select.disabled=true;
- select.innerHTML='<option value="">Подключаемся к серверу…</option>';
+ select.innerHTML='<option value="">Проверяем связь с сервером…</option>';
+ message("loginNotice","Проверка соединения с базой данных…");
  try{
-  for(let attempt=1;attempt<=6;attempt++){
+  for(let attempt=1;attempt<=3;attempt++){
    try{
-    if(!navigator.onLine)throw new Error("Браузер сообщает, что нет подключения к интернету.");
-    const fresh=await rpc("public_catalog",{},20000);
-    if(!fresh||!Array.isArray(fresh.participants)||fresh.participants.length!==16||!Array.isArray(fresh.categories)||fresh.categories.length!==9)throw new Error("Сервер ответил, но каталог неполный: ожидалось 16 участников и 9 номинаций.");
+    if(!navigator.onLine)throw new Error("Устройство не подключено к интернету.");
+    message("loginNotice","Подключение к базе данных… попытка "+attempt+" из 3.");
+    const fresh=await rpc("public_catalog",{},12000);
+    if(!fresh||!Array.isArray(fresh.participants)||fresh.participants.length!==16||!Array.isArray(fresh.categories)||fresh.categories.length!==9)throw new Error("Supabase ответил, но каталог неполный: ожидалось 16 участников и 9 номинаций.");
     if(fresh.participants.some(p=>!p||!p.id||!p.name)||fresh.categories.some(c=>!c||!c.id||!c.name))throw new Error("В каталоге есть записи без обязательных полей.");
     if(new Set(fresh.participants.map(p=>p.id)).size!==16||new Set(fresh.categories.map(c=>c.id)).size!==9)throw new Error("В каталоге обнаружены повторяющиеся идентификаторы.");
     catalog=fresh;catalogLoadedAt=Date.now();
@@ -345,20 +347,21 @@ async function loadCatalog(){
    }catch(e){
     lastError=e;
     if([400,401,403,404].includes(e.status)||e.code==="PGRST202")break;
-    if(attempt<6){
-     message("loginNotice","Связываемся с сервером номинаций… ("+attempt+"/6)");
-     await new Promise(resolve=>setTimeout(resolve,Math.min(1200*Math.pow(1.7,attempt-1),10000)));
+    if(attempt<3){
+     message("loginNotice","Не удалось подключиться ("+e.message+"). Повторяем…");
+     await new Promise(resolve=>setTimeout(resolve,1500));
     }
    }
   }
   catalog={participants:[],categories:[]};
   select.innerHTML='<option value="">Список временно недоступен</option>';
   select.disabled=true;login.disabled=true;
-  message("loginNotice","Не удалось получить каталог из базы данных. "+(lastError?.message||"Неизвестная ошибка")+" Нажмите «Повторить загрузку» через несколько секунд.");
+  const detail=lastError?.message||"Неизвестная ошибка";
+  message("loginNotice","Не удалось подключиться к базе Supabase. Причина: "+detail+" Если сайт работает у других, проверьте блокировку Supabase в браузере, антивирусе, VPN или сети. Нажмите кнопку ниже для новой попытки.");
   const retry=document.createElement("button");
   retry.type="button";retry.className="btn secondary";retry.style.marginTop="10px";
-  retry.textContent="Повторить загрузку";
-  retry.onclick=()=>{retry.disabled=true;retry.textContent="Повторяем подключение…";loadCatalog()};
+  retry.textContent="Повторить подключение";
+  retry.onclick=()=>{retry.disabled=true;retry.textContent="Подключаемся…";loadCatalog()};
   notice.appendChild(retry);
   return false;
  }finally{catalogLoading=false}
