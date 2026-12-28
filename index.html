@@ -139,7 +139,33 @@ let catalog={participants:previewParticipants,categories:[]}, choices={}, partic
 async function rpc(name,args={}){const res=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await res.json()}catch{data={message:await res.text()}}if(!res.ok)throw new Error(data.message||data.details||data.hint||"Ошибка запроса ("+res.status+")");return data}
 function message(id,text,kind=""){const el=$(id);el.textContent=text;el.className="notice "+kind}
 function show(id){["loginSection","ballotSection","doneSection","adminSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-async function loadCatalog(){try{catalog=await rpc("public_catalog");$("personName").innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+p.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+p.name+'</option>').join("");message("loginNotice","Список участников загружен.")}catch(e){catalog={participants:previewParticipants,categories:[]};message("loginNotice","Не удалось загрузить список: "+e.message,"error")}}
+async function loadCatalog(){
+ let lastError=null;
+ for(let attempt=1;attempt<=3;attempt++){
+  try{
+   const fresh=await rpc("public_catalog");
+   if(!fresh||!Array.isArray(fresh.participants)||!Array.isArray(fresh.categories)||!fresh.categories.length)throw new Error("Сервер не вернул список номинаций.");
+   catalog=fresh;
+   $("personName").innerHTML='<option value="">Выберите своё имя</option>'+catalog.participants.map(p=>'<option value="'+p.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+p.name+'</option>').join("");
+   message("loginNotice","Список участников и номинаций загружен.","success");
+   return true;
+  }catch(e){
+   lastError=e;
+   if(attempt<3){
+    message("loginNotice","Подключаемся к каталогу… попытка "+(attempt+1)+" из 3.");
+    await new Promise(resolve=>setTimeout(resolve,700*attempt));
+   }
+  }
+ }
+ catalog={participants:previewParticipants,categories:[]};
+ message("loginNotice","Не удалось загрузить номинации: "+(lastError?.message||"ошибка соединения")+". Проверьте подключение к интернету и попробуйте повторить загрузку.","error");
+ const retry=document.createElement("button");
+ retry.type="button";retry.className="btn secondary";retry.style.marginTop="10px";
+ retry.textContent="Повторить загрузку";
+ retry.onclick=()=>loadCatalog();
+ $("loginNotice").appendChild(retry);
+ return false;
+}
 $("participantMode").onclick=()=>{$("participantLogin").classList.remove("hidden");$("adminLogin").classList.add("hidden");message("loginNotice","")};
 $("adminMode").onclick=()=>{$("adminLogin").classList.remove("hidden");$("participantLogin").classList.add("hidden");message("loginNotice","")};
 $("loginBtn").onclick=async()=>{const name=$("personName").value;if(!name){message("loginNotice","Сначала выбери своё имя.","error");return}if(!catalog.categories?.length){message("loginNotice","Список номинаций не загружен. Обнови страницу или проверь обновление базы данных.","error");return}$("loginBtn").disabled=true;try{const r=await rpc("participant_login_by_name",{p_name:name});participantToken=r.token;currentParticipant=r.name;choices={};if(r.has_voted){show("doneSection")}else{$("welcome").textContent="Здравствуйте, "+r.name+"!";renderBallot();show("ballotSection")}}catch(e){message("loginNotice",e.message,"error")}finally{$("loginBtn").disabled=false}};
