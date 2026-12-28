@@ -733,7 +733,7 @@ document.addEventListener("keydown",e=>{if(!$("ceremonyScreen").classList.contai
 const vasinWrap=$("vasinWrap"),vasinSpeech=$("vasinSpeech");
 $("vasinMascot").addEventListener("click",()=>{
  vasinWrap.classList.remove("is-talking");void vasinWrap.offsetWidth;vasinWrap.classList.add("is-talking");
- vasinSpeech.textContent="Э-э-э… я это… вы уже снимаете? Ик! ИП Васин на связи!";
+ vasinSpeech.textContent="Здравия желаю, какая оплата?";
  window.clearTimeout(window.vasinTimer);window.vasinTimer=window.setTimeout(()=>vasinWrap.classList.remove("is-talking"),2800);
 });
 $("footerTree").addEventListener("click",playTreeEasterEgg);
